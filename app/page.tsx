@@ -4,6 +4,7 @@ import { useRef, useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { motion, useScroll, useTransform } from "framer-motion"
+import Navigation from "@/components/navigation"
 import {
   ArrowRight,
   Code,
@@ -26,8 +27,9 @@ import {
   X,
   ChevronDown,
 } from "lucide-react"
+import { Card } from "@/components/ui/card"
 
-export default function MainPage() {
+export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null)
   const [currentSection, setCurrentSection] = useState(0)
   const { scrollYProgress } = useScroll()
@@ -87,6 +89,7 @@ export default function MainPage() {
 
   return (
     <div ref={containerRef} className="relative bg-[#000000] text-white overflow-hidden">
+      <Navigation />
       {/* Background Elements */}
       <div className="fixed inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0 bg-[#000000]" />
@@ -190,252 +193,6 @@ export default function MainPage() {
         />
       </div>
 
-      {/* Navigation */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#000011]/30 backdrop-blur-md">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <motion.div
-              initial={{ rotate: 0 }}
-              animate={{ rotate: 360 }}
-              transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-            >
-              <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%EA%B1%B0%EB%B6%81%EB%8B%B7%EC%BB%B4_%EB%A1%9C%EA%B3%A0__3_-removebg-preview-asYNzxfo6mQzwXhE8kHU65sWlFECK2.png"
-                alt="거북닷컴 로고"
-                className="w-12 h-12 object-contain"
-              />
-            </motion.div>
-            <span className="text-xl font-bold text-white">거북닷컴</span>
-          </Link>
-
-          {/* 데스크톱 네비게이션 메뉴 부분 수정 */}
-          <nav className="hidden md:flex items-center gap-6">
-            <Link href="/" className="text-sm hover:text-blue-400 transition-colors">
-              Home
-            </Link>
-            <Link href="/how-we-work-page" className="text-sm hover:text-blue-400 transition-colors">
-              How We Work
-            </Link>
-            <Link href="/our-advantages" className="text-sm hover:text-blue-400 transition-colors">
-              Our Advantages
-            </Link>
-
-            {/* Services Dropdown */}
-            <div className="relative group">
-              <button className="text-sm hover:text-blue-400 transition-colors flex items-center gap-1">
-                Services <ChevronDown className="h-4 w-4" />
-              </button>
-              <div className="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-[#0a0a1a] border border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                <div className="py-1">
-                  <Link
-                    href="/software-services"
-                    className="block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400"
-                  >
-                    Software Services
-                  </Link>
-                  <Link href="/ai-services" className="block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400">
-                    AI Services
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Tech Stack Dropdown */}
-            <div className="relative group">
-              <button className="text-sm hover:text-blue-400 transition-colors flex items-center gap-1">
-                Tech Stack <ChevronDown className="h-4 w-4" />
-              </button>
-              <div className="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-[#0a0a1a] border border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                <div className="py-1">
-                  <Link
-                    href="/software-tech-stack"
-                    className="block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400"
-                  >
-                    Software Tech Stack
-                  </Link>
-                  <Link href="/tech-stack" className="block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400">
-                    AI Tech Stack
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            <Link href="/services-page" className="text-sm hover:text-blue-400 transition-colors">
-              Pricing
-            </Link>
-
-            {/* Consulting Dropdown */}
-            <div className="relative group">
-              <button className="text-sm hover:text-blue-400 transition-colors flex items-center gap-1">
-                Consulting <ChevronDown className="h-4 w-4" />
-              </button>
-              <div className="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-[#0a0a1a] border border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                <div className="py-1">
-                  <Link href="/policy-fund" className="block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400">
-                    Policy Fund
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </nav>
-
-          <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 py-2 transition-all duration-300 transform hover:scale-105 hidden md:flex">
-            <Link href="/contact" className="text-white flex items-center gap-2">
-              문의하기
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </Button>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-white p-2 focus:outline-none"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-50 bg-black bg-opacity-90 backdrop-blur-sm">
-          <div className="flex flex-col h-full p-6">
-            <div className="flex justify-end mb-8">
-              <button className="text-white p-2 focus:outline-none" onClick={() => setMobileMenuOpen(false)}>
-                <X size={24} />
-              </button>
-            </div>
-
-            {/* 모바일 메뉴 부분 수정 */}
-            <nav className="flex flex-col items-center gap-6 mt-10">
-              <Link
-                href="/"
-                className="text-lg text-blue-400 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Home
-              </Link>
-              <Link
-                href="/how-we-work-page"
-                className="text-lg hover:text-blue-400 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                How We Work
-              </Link>
-              <Link
-                href="/our-advantages"
-                className="text-lg hover:text-blue-400 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Our Advantages
-              </Link>
-
-              {/* Mobile Services Menu */}
-              <div className="w-full flex flex-col items-center">
-                <button
-                  className="text-lg hover:text-blue-400 transition-colors flex items-center gap-2"
-                  onClick={() => setServicesOpen(!servicesOpen)}
-                >
-                  Services{" "}
-                  <ChevronDown className={`h-5 w-5 transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
-                </button>
-
-                {servicesOpen && (
-                  <div className="mt-4 flex flex-col items-center gap-4 pl-4">
-                    <Link
-                      href="/software-services"
-                      className="text-lg hover:text-blue-400 transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      Software Services
-                    </Link>
-                    <Link
-                      href="/ai-services"
-                      className="text-lg hover:text-blue-400 transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      AI Services
-                    </Link>
-                  </div>
-                )}
-              </div>
-
-              {/* Mobile Tech Stack Menu */}
-              <div className="w-full flex flex-col items-center">
-                <button
-                  className="text-lg hover:text-blue-400 transition-colors flex items-center gap-2"
-                  onClick={() => setTechStackOpen(!techStackOpen)}
-                >
-                  Tech Stack{" "}
-                  <ChevronDown className={`h-5 w-5 transition-transform ${techStackOpen ? "rotate-180" : ""}`} />
-                </button>
-
-                {techStackOpen && (
-                  <div className="mt-4 flex flex-col items-center gap-4 pl-4">
-                    <Link
-                      href="/software-tech-stack"
-                      className="text-lg hover:text-blue-400 transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      Software Tech Stack
-                    </Link>
-                    <Link
-                      href="/tech-stack"
-                      className="text-lg hover:text-blue-400 transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      AI Tech Stack
-                    </Link>
-                  </div>
-                )}
-              </div>
-
-              <Link
-                href="/services-page"
-                className="text-lg hover:text-blue-400 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Pricing
-              </Link>
-
-              {/* Mobile Consulting Menu */}
-              <div className="w-full flex flex-col items-center">
-                <button
-                  className="text-lg hover:text-blue-400 transition-colors flex items-center gap-2"
-                  onClick={() => setConsultingOpen(!consultingOpen)}
-                >
-                  Consulting{" "}
-                  <ChevronDown className={`h-5 w-5 transition-transform ${consultingOpen ? "rotate-180" : ""}`} />
-                </button>
-
-                {consultingOpen && (
-                  <div className="mt-4 flex flex-col items-center gap-4 pl-4">
-                    <Link
-                      href="/policy-fund"
-                      className="text-lg hover:text-blue-400 transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      Policy Fund
-                    </Link>
-                  </div>
-                )}
-              </div>
-
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 py-2 mt-6 w-full transition-all duration-300">
-                <Link
-                  href="/contact"
-                  className="text-white flex items-center justify-center gap-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Contact Us
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </Button>
-            </nav>
-          </div>
-        </div>
-      )}
-
       {/* Hero Section */}
       <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
         {/* Hero Section Background Elements */}
@@ -510,9 +267,8 @@ export default function MainPage() {
           <motion.div initial="hidden" animate="visible" variants={sectionVariants} className="text-center">
             <motion.h1
               className="text-5xl md:text-7xl font-bold mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              initial={{ opacity: 1 }}
+              animate={{ opacity: 1 }}
             >
               <span className="bg-gradient-to-r from-blue-400 to-purple-500 text-transparent bg-clip-text">
                 거북닷컴
@@ -781,6 +537,131 @@ export default function MainPage() {
               <Button className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-full px-8 py-3 text-lg">
                 <Link href="/services-page" className="flex items-center gap-2">
                   모든 서비스 보기
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Estimate Section */}
+      <section className="min-h-screen py-20 relative">
+        <div className="container mx-auto px-4 z-10 relative">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            variants={sectionVariants}
+          >
+            <div className="flex items-center gap-2 mb-8">
+              <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+              <h2 className="text-xl text-blue-400">앱 자동 견적</h2>
+            </div>
+
+            <h2 className="text-4xl md:text-5xl font-bold mb-12 bg-gradient-to-r from-white to-blue-200 text-transparent bg-clip-text">
+              투명하고 정확한 견적 시스템
+            </h2>
+
+            <div className="grid md:grid-cols-2 gap-8 mb-12">
+              <div className="bg-white/5 backdrop-blur-md rounded-xl p-8 border border-white/10">
+                <h3 className="text-2xl font-semibold mb-4 text-blue-400">가격 책정 기준</h3>
+                <ul className="space-y-4 text-gray-300">
+                  <li className="flex items-start gap-2">
+                    <span className="text-blue-400">•</span>
+                    <span>기본 페이지 (5-10페이지): 기본 가격</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-blue-400">•</span>
+                    <span>추가 페이지당: 10-20만원</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-blue-400">•</span>
+                    <span>관리자 페이지: 별도 가격 책정</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="bg-white/5 backdrop-blur-md rounded-xl p-8 border border-white/10">
+                <h3 className="text-2xl font-semibold mb-4 text-blue-400">비용 구성</h3>
+                <ul className="space-y-4 text-gray-300">
+                  <li className="flex items-start gap-2">
+                    <span className="text-blue-400">•</span>
+                    <span>디자인 비용: 전체 비용의 30%</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-blue-400">•</span>
+                    <span>개발 비용: 전체 비용의 50%</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-blue-400">•</span>
+                    <span>서버/호스팅: 전체 비용의 10%</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-blue-400">•</span>
+                    <span>유지보수: 전체 비용의 10%</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8 mb-12">
+              {[
+                {
+                  icon: Globe,
+                  title: "웹앱 개발",
+                  price: "170만원부터",
+                  color: "from-blue-500 to-cyan-400",
+                },
+                {
+                  icon: Smartphone,
+                  title: "모바일앱 개발",
+                  price: "330만원부터",
+                  color: "from-purple-500 to-pink-400",
+                },
+                {
+                  icon: Brain,
+                  title: "AI 솔루션",
+                  price: "1,670만원부터",
+                  color: "from-amber-500 to-orange-400",
+                },
+              ].map((service, index) => (
+                <motion.div
+                  key={index}
+                  custom={index}
+                  variants={cardVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  whileHover={{ y: -10, transition: { duration: 0.2 } }}
+                  className="bg-white/5 backdrop-blur-md rounded-xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-white/10 hover:border-blue-500/50"
+                >
+                  <div className="mb-6">
+                    <div
+                      className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-4 shadow-lg`}
+                    >
+                      <service.icon className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="text-2xl font-semibold mb-2">{service.title}</h3>
+                    <div className="flex items-center gap-2">
+                      <DollarSign className="w-4 h-4 text-green-400" />
+                      <span className="text-green-400 font-medium">{service.price}</span>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.div
+              className="mt-12 text-center"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ delay: 0.1 }}
+              viewport={{ once: true }}
+            >
+              <Button className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-full px-8 py-3 text-lg">
+                <Link href="/estimate" className="flex items-center gap-2">
+                  견적 계산하기
                   <ArrowRight className="w-5 h-5" />
                 </Link>
               </Button>
