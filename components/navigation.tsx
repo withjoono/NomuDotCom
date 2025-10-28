@@ -19,13 +19,17 @@ export default function Navigation() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#000011]/30 backdrop-blur-md">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <div>
+            <motion.div
+              initial={{ rotate: 0 }}
+              animate={{ rotate: 360 }}
+              transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
+            >
               <img
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%EA%B1%B0%EB%B6%81%EB%8B%B7%EC%BB%B4_%EB%A1%9C%EA%B3%A0__3_-removebg-preview-asYNzxfo6mQzwXhE8kHU65sWlFECK2.png"
                 alt="거북닷컴 로고"
                 className="w-12 h-12 object-contain"
               />
-            </div>
+            </motion.div>
             <span className="text-xl font-bold text-white">거북닷컴</span>
           </Link>
 
@@ -81,10 +85,6 @@ export default function Navigation() {
 
             <Link href="/services-page" className="text-sm hover:text-blue-400 transition-colors">
               Pricing
-            </Link>
-
-            <Link href="/estimate" className="text-sm hover:text-blue-400 transition-colors">
-              Estimate
             </Link>
 
             {/* Consulting Dropdown */}
@@ -150,14 +150,6 @@ export default function Navigation() {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Our Advantages
-              </Link>
-
-              <Link
-                href="/estimate"
-                className="text-lg hover:text-blue-400 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Estimate
               </Link>
 
               {/* Mobile Services Menu */}
@@ -228,14 +220,6 @@ export default function Navigation() {
                 Pricing
               </Link>
 
-              <Link
-                href="/estimate"
-                className="text-lg hover:text-blue-400 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Estimate
-              </Link>
-
               {/* Mobile Consulting Menu */}
               <div className="w-full flex flex-col items-center">
                 <button
@@ -276,4 +260,3 @@ export default function Navigation() {
     </>
   )
 }
-
