@@ -56,6 +56,11 @@ export default function Navigation() {
                     AI Services
                   </Link>
                 </DropdownMenuItem>
+                <DropdownMenuItem className="focus:bg-white/10">
+                  <Link href="/case-studies" className="w-full text-sm hover:text-blue-400 transition-colors">
+                    구축 사례
+                  </Link>
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -173,6 +178,13 @@ export default function Navigation() {
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       AI Services
+                    </Link>
+                    <Link
+                      href="/case-studies"
+                      className="text-lg hover:text-blue-400 transition-colors"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      구축 사례
                     </Link>
                   </div>
                 )}

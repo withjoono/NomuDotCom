@@ -1462,6 +1462,11 @@ export default function MainPage() {
                     AI 솔루션
                   </Link>
                 </li>
+                <li>
+                  <Link href="/case-studies" className="text-blue-200 hover:text-white transition-colors">
+                    구축 사례
+                  </Link>
+                </li>
               </ul>
             </div>
 
