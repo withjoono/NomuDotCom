@@ -1434,7 +1434,7 @@ export default function MainPage() {
             <div>
               <div className="flex items-center gap-2 mb-6">
                 <img
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%EA%B1%B0%EB%B6%81%EB%8B%B7%EC%BB%B4_%EB%A1%9C%EA%B3%A0__3_-removebg-preview-asYNzxfo6mQzwXhE8kHU65sWlFECK2.png"
+                  src="/geobuk-logo.png"
                   alt="거북닷컴 로고"
                   className="w-12 h-12 object-contain"
                 />

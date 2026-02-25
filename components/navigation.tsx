@@ -19,17 +19,13 @@ export default function Navigation() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#000011]/30 backdrop-blur-md">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <motion.div
-              initial={{ rotate: 0 }}
-              animate={{ rotate: 360 }}
-              transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-            >
+            <div>
               <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%EA%B1%B0%EB%B6%81%EB%8B%B7%EC%BB%B4_%EB%A1%9C%EA%B3%A0__3_-removebg-preview-asYNzxfo6mQzwXhE8kHU65sWlFECK2.png"
+                src="/geobuk-logo.png"
                 alt="거북닷컴 로고"
                 className="w-12 h-12 object-contain"
               />
-            </motion.div>
+            </div>
             <span className="text-xl font-bold text-white">거북닷컴</span>
           </Link>
 
