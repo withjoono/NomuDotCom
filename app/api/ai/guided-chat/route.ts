@@ -283,7 +283,7 @@ export async function GET() {
     if (!genAI) {
       return new Response(
         JSON.stringify({
-          message: '안녕하세요! 거북닷컴 AI 견적 어시스턴트입니다 🐢\n\n어떤 프로젝트를 만들고 싶으신가요?\n간단히 설명해 주시면 맞춤 견적을 도와드릴게요!',
+          message: '안녕하세요! 노무닷컴 AI 견적 어시스턴트입니다 🤖\n\n어떤 인사/노무관리 시스템이 필요하신가요?\n간단히 설명해 주시면 맞춤 견적을 도와드릴게요!',
         }),
         { headers: { 'Content-Type': 'application/json' } }
       )
@@ -313,7 +313,7 @@ export async function GET() {
     console.error('Initial message error:', error)
     return new Response(
       JSON.stringify({
-        message: '안녕하세요! 거북닷컴 AI 견적 어시스턴트입니다 🐢\n\n어떤 프로젝트를 만들고 싶으신가요?\n간단히 설명해 주시면 맞춤 견적을 도와드릴게요!',
+        message: '안녕하세요! 노무닷컴 AI 견적 어시스턴트입니다 🤖\n\n어떤 인사/노무관리 시스템이 필요하신가요?\n간단히 설명해 주시면 맞춤 견적을 도와드릴게요!',
       }),
       { headers: { 'Content-Type': 'application/json' } }
     )

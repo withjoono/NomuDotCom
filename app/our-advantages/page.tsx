@@ -44,57 +44,57 @@ export default function AdvantagesPage() {
             우리의 강점
           </h1>
           <p className="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
-            거북닷컴이 다른 개발사와 차별화되는 강점을 소개합니다. 교육 분야에 특화된 전문성과 경험을 바탕으로 최고의
+            노무닷컴이 다른 개발사와 차별화되는 강점을 소개합니다. 노무 분야에 특화된 전문성과 경험을 바탕으로 최고의
             서비스를 제공합니다.
           </p>
         </div>
       </section>
 
       <div className="container mx-auto px-4">
-        {/* 교육 분야 전문성 섹션 */}
+        {/* 노무 분야 전문성 섹션 */}
         <div className="mb-16">
           <div className="bg-white/5 backdrop-blur-md rounded-xl p-8 border border-white/10">
             <div className="grid md:grid-cols-2 gap-8">
               <div>
-                <h2 className="text-3xl font-bold mb-6 text-blue-400">교육 분야 전문성</h2>
+                <h2 className="text-3xl font-bold mb-6 text-blue-400">노무 분야 전문성</h2>
                 <p className="text-gray-300 mb-6">
-                  거북닷컴은 교육 플랫폼과 홈페이지 개발에만 집중하여 높은 전문성을 유지하고 있습니다. 교육 분야의
+                  노무닷컴은 노무관리 플랫폼과 인사시스템 개발에 집중하여 높은 전문성을 유지하고 있습니다. 노무 분야의
                   특수성을 이해하고 최적화된 솔루션을 제공합니다.
                 </p>
                 <ul className="space-y-4 text-gray-300">
                   <li className="flex items-start">
                     <span className="text-blue-400 mr-2">✓</span>
                     <div>
-                      <strong className="text-blue-300">교육 분야 특화 개발</strong>
+                      <strong className="text-blue-300">노무 분야 특화 개발</strong>
                       <p className="text-sm text-gray-400">
-                        학원, 교육기관, 학교 등 교육 분야에 특화된 개발 경험을 보유하고 있습니다.
+                        기업, 노무기관, 학교 등 노무 분야에 특화된 개발 경험을 보유하고 있습니다.
                       </p>
                     </div>
                   </li>
                   <li className="flex items-start">
                     <span className="text-blue-400 mr-2">✓</span>
                     <div>
-                      <strong className="text-blue-300">교육 시스템 이해</strong>
+                      <strong className="text-blue-300">노무 시스템 이해</strong>
                       <p className="text-sm text-gray-400">
-                        한국 교육 시스템과 입시 제도에 대한 깊은 이해를 바탕으로 최적화된 솔루션을 제공합니다.
+                        한국 노무 시스템과 노동법에 대한 깊은 이해를 바탕으로 최적화된 솔루션을 제공합니다.
                       </p>
                     </div>
                   </li>
                   <li className="flex items-start">
                     <span className="text-blue-400 mr-2">✓</span>
                     <div>
-                      <strong className="text-blue-300">학습 관리 시스템 전문성</strong>
+                      <strong className="text-blue-300">인사관리 시스템 전문성</strong>
                       <p className="text-sm text-gray-400">
-                        학습 관리 시스템(LMS) 개발에 대한 전문 지식과 경험을 보유하고 있습니다.
+                        인사관리 시스템(HRMS) 개발에 대한 전문 지식과 경험을 보유하고 있습니다.
                       </p>
                     </div>
                   </li>
                   <li className="flex items-start">
                     <span className="text-blue-400 mr-2">✓</span>
                     <div>
-                      <strong className="text-blue-300">교육 콘텐츠 관리 노하우</strong>
+                      <strong className="text-blue-300">노무 콘텐츠 관리 노하우</strong>
                       <p className="text-sm text-gray-400">
-                        교육 콘텐츠 관리 및 제공에 대한 노하우를 바탕으로 효율적인 시스템을 구축합니다.
+                        노무 콘텐츠 관리 및 제공에 대한 노하우를 바탕으로 효율적인 시스템을 구축합니다.
                       </p>
                     </div>
                   </li>
@@ -102,23 +102,23 @@ export default function AdvantagesPage() {
               </div>
               <div className="bg-white/5 rounded-xl p-6 flex flex-col justify-center">
                 <div className="mb-8">
-                  <h3 className="text-xl font-semibold mb-4 text-blue-400">교육 분야 개발 실적</h3>
+                  <h3 className="text-xl font-semibold mb-4 text-blue-400">노무 분야 개발 실적</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="bg-white/5 rounded-lg p-4 text-center">
                       <p className="text-3xl font-bold text-blue-400 mb-2">50+</p>
-                      <p className="text-gray-400 text-sm">교육 플랫폼 개발</p>
+                      <p className="text-gray-400 text-sm">노무 플랫폼 개발</p>
                     </div>
                     <div className="bg-white/5 rounded-lg p-4 text-center">
                       <p className="text-3xl font-bold text-blue-400 mb-2">100+</p>
-                      <p className="text-gray-400 text-sm">교육기관 웹사이트</p>
+                      <p className="text-gray-400 text-sm">노무기관 웹사이트</p>
                     </div>
                     <div className="bg-white/5 rounded-lg p-4 text-center">
                       <p className="text-3xl font-bold text-blue-400 mb-2">30+</p>
-                      <p className="text-gray-400 text-sm">학습 관리 시스템</p>
+                      <p className="text-gray-400 text-sm">인사관리 시스템</p>
                     </div>
                     <div className="bg-white/5 rounded-lg p-4 text-center">
                       <p className="text-3xl font-bold text-blue-400 mb-2">20+</p>
-                      <p className="text-gray-400 text-sm">교육용 모바일 앱</p>
+                      <p className="text-gray-400 text-sm">노무용 모바일 앱</p>
                     </div>
                   </div>
                 </div>
@@ -126,7 +126,7 @@ export default function AdvantagesPage() {
                   <h3 className="text-xl font-semibold mb-4 text-blue-400">고객 만족도</h3>
                   <div className="bg-white/5 rounded-lg p-4">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-gray-300">교육 분야 전문성</span>
+                      <span className="text-gray-300">노무 분야 전문성</span>
                       <span className="text-blue-400 font-medium">98%</span>
                     </div>
                     <div className="w-full bg-gray-700 rounded-full h-2.5">
@@ -191,7 +191,7 @@ export default function AdvantagesPage() {
               <div>
                 <h2 className="text-3xl font-bold mb-6 text-amber-400">기획부터 책임지는 개발사</h2>
                 <p className="text-gray-300 mb-6">
-                  거북닷컴은 프로토타입 제작 및 기획을 전담하여 의뢰인의 부담을 줄입니다. 아이디어만 주시면 나머지는
+                  노무닷컴은 프로토타입 제작 및 기획을 전담하여 의뢰인의 부담을 줄입니다. 아이디어만 주시면 나머지는
                   저희가 모두 책임지고 진행합니다.
                 </p>
                 <ul className="space-y-4 text-gray-300">
@@ -242,7 +242,7 @@ export default function AdvantagesPage() {
               <div>
                 <h2 className="text-3xl font-bold mb-6 text-green-400">경쟁력 있는 비용</h2>
                 <p className="text-gray-300 mb-6">
-                  거북닷컴은 국내 최저 비용을 보장하며, 3개월 무료 유지 보수를 제공합니다. 합리적인 가격으로 고품질 개발
+                  노무닷컴은 국내 최저 비용을 보장하며, 3개월 무료 유지 보수를 제공합니다. 합리적인 가격으로 고품질 개발
                   서비스를 경험하실 수 있습니다.
                 </p>
                 <ul className="space-y-4 text-gray-300">
@@ -299,7 +299,7 @@ export default function AdvantagesPage() {
                   </div>
                   <div>
                     <div className="flex justify-between mb-2">
-                      <span className="text-green-400 font-medium">거북닷컴</span>
+                      <span className="text-green-400 font-medium">노무닷컴</span>
                       <span className="text-green-400 font-medium">600만원</span>
                     </div>
                     <div className="w-full bg-gray-700 rounded-full h-2.5">
@@ -352,13 +352,13 @@ export default function AdvantagesPage() {
           <div className="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 hover:border-red-500/50 transition-all duration-300">
             <h3 className="text-xl font-semibold mb-4 text-red-400">대표의 독보적인 경험</h3>
             <p className="text-gray-300 mb-4">
-              20년간의 학원 운영 경험과 IT 스타트업 창업 경험을 보유하고 있습니다. 교육 분야와 IT 분야의 전문 지식을
+              20년간의 기업 운영 경험과 IT 스타트업 창업 경험을 보유하고 있습니다. 노무 분야와 IT 분야의 전문 지식을
               결합한 독보적인 서비스를 제공합니다.
             </p>
             <ul className="text-gray-400 space-y-2">
-              <li>• 20년 학원 운영 경험</li>
+              <li>• 20년 기업 운영 경험</li>
               <li>• IT 스타트업 창업 경험</li>
-              <li>• 교육 분야 전문 지식</li>
+              <li>• 노무 분야 전문 지식</li>
               <li>• 실무 중심 접근 방식</li>
             </ul>
           </div>
@@ -366,12 +366,12 @@ export default function AdvantagesPage() {
           <div className="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 hover:border-indigo-500/50 transition-all duration-300">
             <h3 className="text-xl font-semibold mb-4 text-indigo-400">빠른 개발 속도</h3>
             <p className="text-gray-300 mb-4">
-              교육 분야에 특화된 경험으로 일반적인 개발보다 빠른 프로젝트 완료가 가능합니다. 효율적인 개발 프로세스로
+              노무 분야에 특화된 경험으로 일반적인 개발보다 빠른 프로젝트 완료가 가능합니다. 효율적인 개발 프로세스로
               시간과 비용을 절약해 드립니다.
             </p>
             <ul className="text-gray-400 space-y-2">
               <li>• 효율적인 개발 프로세스</li>
-              <li>• 교육 분야 특화 템플릿</li>
+              <li>• 노무 분야 특화 템플릿</li>
               <li>• 신속한 프로토타입 제작</li>
               <li>• 빠른 피드백 반영 시스템</li>
             </ul>
@@ -389,11 +389,11 @@ export default function AdvantagesPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-medium">김OO 원장님</h3>
-                  <p className="text-gray-400 text-sm">서울 강남 OO학원</p>
+                  <p className="text-gray-400 text-sm">서울 강남 OO기업</p>
                 </div>
               </div>
               <p className="text-gray-300 mb-4">
-                "아이디어만 전달했는데 기대 이상의 결과물을 받았습니다. 학생 관리가 훨씬 편리해졌고, 학부모님들의
+                "아이디어만 전달했는데 기대 이상의 결과물을 받았습니다. 근로자 관리가 훨씬 편리해졌고, 학부모님들의
                 만족도도 높아졌습니다."
               </p>
               <div className="flex text-yellow-400">
@@ -412,7 +412,7 @@ export default function AdvantagesPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-medium">이OO 대표님</h3>
-                  <p className="text-gray-400 text-sm">부산 OO교육</p>
+                  <p className="text-gray-400 text-sm">부산 OO노무</p>
                 </div>
               </div>
               <p className="text-gray-300 mb-4">
@@ -435,11 +435,11 @@ export default function AdvantagesPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-medium">박OO 선생님</h3>
-                  <p className="text-gray-400 text-sm">대전 OO학원</p>
+                  <p className="text-gray-400 text-sm">대전 OO기업</p>
                 </div>
               </div>
               <p className="text-gray-300 mb-4">
-                "기획부터 개발까지 모든 과정을 책임져주셔서 정말 편했습니다. 특히 교육 분야에 대한 이해도가 높아서
+                "기획부터 개발까지 모든 과정을 책임져주셔서 정말 편했습니다. 특히 노무 분야에 대한 이해도가 높아서
                 별도의 설명 없이도 원하는 기능을 구현해주셨습니다."
               </p>
               <div className="flex text-yellow-400">
@@ -455,9 +455,9 @@ export default function AdvantagesPage() {
 
         {/* 문의하기 섹션 */}
         <div className="text-center">
-          <h2 className="text-3xl font-bold mb-6">거북닷컴과 함께 시작하세요</h2>
+          <h2 className="text-3xl font-bold mb-6">노무닷컴과 함께 시작하세요</h2>
           <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-            교육 분야에 특화된 전문성과 경험을 바탕으로 최고의 서비스를 제공합니다. 지금 바로 문의하여 자세한 상담을
+            노무 분야에 특화된 전문성과 경험을 바탕으로 최고의 서비스를 제공합니다. 지금 바로 문의하여 자세한 상담을
             받아보세요.
           </p>
           <a

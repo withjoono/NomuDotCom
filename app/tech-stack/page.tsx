@@ -273,8 +273,8 @@ export default function AITechStackPage() {
                     <p className="text-gray-400">질병 진단 지원, 의료 영상 분석, 개인화된 치료 계획</p>
                   </div>
                   <div className="bg-white/5 rounded-xl p-5 hover:bg-white/10 transition-colors">
-                    <h3 className="text-xl font-semibold mb-2 text-indigo-300">교육</h3>
-                    <p className="text-gray-400">개인화된 학습 플랫폼, 학생 성취도 예측, 맞춤형 교육 콘텐츠</p>
+                    <h3 className="text-xl font-semibold mb-2 text-indigo-300">노무</h3>
+                    <p className="text-gray-400">인사관리 자동화, 인력 수급 예측, 노동법 AI 상담</p>
                   </div>
                   <div className="bg-white/5 rounded-xl p-5 hover:bg-white/10 transition-colors">
                     <h3 className="text-xl font-semibold mb-2 text-indigo-300">산업 자동화</h3>
@@ -318,7 +318,7 @@ export default function AITechStackPage() {
         <div className="text-center">
           <h2 className="text-3xl font-bold mb-6">AI 기술로 비즈니스를 혁신하세요</h2>
           <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-            거북닷컴의 최신 AI 기술 스택을 활용하여 귀하의 비즈니스에 혁신적인 솔루션을 제공해 드립니다.
+            노무닷컴의 최신 AI 기술 스택을 활용하여 기업 인사/노무 분야에 혁신적인 솔루션을 제공해 드립니다.
           </p>
           <a
             href="/contact"

@@ -266,19 +266,19 @@ export default function EstimatePDF({ result }: EstimatePDFProps) {
   return (
     <Document
       title={`견적서 ${result.estimateNumber}`}
-      author="거북닷컴"
+      author="노무닷컴"
       subject="소프트웨어 개발 견적서"
-      keywords="견적서, 소프트웨어 개발, 거북닷컴"
-      creator="거북닷컴 견적 시스템"
+      keywords="견적서, 노무관리 시스템, 노무닷컴"
+      creator="노무닷컴 견적 시스템"
       producer="@react-pdf/renderer"
     >
       <Page size="A4" style={styles.page}>
         {/* 헤더 */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.logo}>GEOBUK.COM</Text>
+            <Text style={styles.logo}>nomu.com</Text>
             <Text style={styles.companyInfo}>소프트웨어 개발 전문 회사</Text>
-            <Text style={styles.companyInfo}>www.geobuk.com | contact@geobuk.com</Text>
+            <Text style={styles.companyInfo}>www.nomu.com | contact@nomu.com</Text>
           </View>
           <View style={styles.estimateInfo}>
             <Text style={styles.estimateNumber}>{result.estimateNumber}</Text>
@@ -464,7 +464,7 @@ export default function EstimatePDF({ result }: EstimatePDFProps) {
         {/* 푸터 */}
         <View style={styles.footer}>
           <Text style={styles.footerText}>
-            거북닷컴 | 사업자등록번호: 000-00-00000 | www.geobuk.com
+            노무닷컴 | 사업자등록번호: 000-00-00000 | www.nomu.com
           </Text>
           <Text style={styles.validityText}>
             * 본 견적서의 유효기간은 작성일로부터 30일입니다.

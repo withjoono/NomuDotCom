@@ -21,12 +21,12 @@ export default function Navigation() {
           <Link href="/" className="flex items-center gap-2">
             <div>
               <img
-                src="/geobuk-logo.png"
-                alt="거북닷컴 로고"
+                src="/nomu-logo.png"
+                alt="노무닷컴 로고"
                 className="w-12 h-12 object-contain"
               />
             </div>
-            <span className="text-xl font-bold text-white">거북닷컴</span>
+            <span className="text-xl font-bold text-white">노무닷컴</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-6">
@@ -95,8 +95,8 @@ export default function Navigation() {
               </button>
               <div className="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-[#0a0a1a] border border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
                 <div className="py-1">
-                  <Link href="/policy-fund" className="block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400">
-                    Policy Fund
+                  <Link href="https://nomutalk.web.app" className="block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400">
+                    노무톡
                   </Link>
                 </div>
               </div>
@@ -241,11 +241,11 @@ export default function Navigation() {
                 {consultingOpen && (
                   <div className="mt-4 flex flex-col items-center gap-4 pl-4">
                     <Link
-                      href="/policy-fund"
+                      href="https://nomutalk.web.app"
                       className="text-lg hover:text-blue-400 transition-colors"
                       onClick={() => setMobileMenuOpen(false)}
                     >
-                      Policy Fund
+                      노무톡
                     </Link>
                   </div>
                 )}

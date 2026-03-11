@@ -44,7 +44,7 @@ export default function ServicesPage() {
             서비스 및 가격
           </h1>
           <p className="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
-            거북닷컴은 교육 분야에 특화된 다양한 웹 개발, 앱 개발, AI 솔루션을 제공합니다.
+            노무닷컴은 기업 인사/노무 분야에 특화된 웹 개발, 앱 개발, AI 솔루션을 제공합니다.
           </p>
         </div>
       </section>
@@ -67,10 +67,9 @@ export default function ServicesPage() {
             </div>
 
             <div className="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300">
-              <h3 className="text-xl font-semibold mb-4 text-blue-400">교육 플랫폼</h3>
+              <h3 className="text-xl font-semibold mb-4 text-blue-400">인사관리 플랫폼</h3>
               <p className="text-gray-300 mb-4">
-                학습 관리 시스템(LMS), 온라인 강의 플랫폼, 학생 관리 시스템 등 교육 분야에 특화된 웹 플랫폼을
-                개발합니다.
+                급여관리, 근태관리, 4대보험 처리 등 기업 인사/노무 분야에 특화된 웹 플랫폼을 개발합니다.
               </p>
               <div className="flex items-center justify-between">
                 <p className="text-green-400 font-medium">500만원 ~ 3,000만원</p>
@@ -79,9 +78,9 @@ export default function ServicesPage() {
             </div>
 
             <div className="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300">
-              <h3 className="text-xl font-semibold mb-4 text-blue-400">전자상거래 솔루션</h3>
+              <h3 className="text-xl font-semibold mb-4 text-blue-400">노무관리 솔루션</h3>
               <p className="text-gray-300 mb-4">
-                온라인 쇼핑몰, 결제 시스템, 재고 관리 등 전자상거래에 필요한 모든 기능을 갖춘 웹 솔루션을 개발합니다.
+                취업규칙 관리, 근로계약서 전자서명, 인사기록 관리 등 노무관리에 필요한 모든 기능을 갖춘 웹 솔루션을 개발합니다.
               </p>
               <p className="text-green-400 font-medium">800만원 ~ 5,000만원</p>
             </div>
@@ -144,10 +143,9 @@ export default function ServicesPage() {
             </div>
 
             <div className="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 hover:border-purple-500/50 transition-all duration-300">
-              <h3 className="text-xl font-semibold mb-4 text-purple-400">교육용 앱</h3>
+              <h3 className="text-xl font-semibold mb-4 text-purple-400">인사관리 앱</h3>
               <p className="text-gray-300 mb-4">
-                학습 관리, 퀴즈, 과제, 성적 관리 등 교육 분야에 특화된 모바일 앱을 개발합니다. 학생, 교사, 학부모를 위한
-                맞춤형 기능을 제공합니다.
+                급여명세서 조회, 근태관리, 전자결재 등 인사/노무 분야에 특화된 모바일 앱을 개발합니다. 근로자, 관리자, 경영진을 위한 맞춤형 기능을 제공합니다.
               </p>
               <div className="flex items-center justify-between">
                 <p className="text-green-400 font-medium">1,000만원 ~ 4,000만원</p>
@@ -189,9 +187,9 @@ export default function ServicesPage() {
           <h2 className="text-3xl font-bold mb-8 text-amber-400">AI 솔루션</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 hover:border-amber-500/50 transition-all duration-300">
-              <h3 className="text-xl font-semibold mb-4 text-amber-400">맞춤형 AI 챗봇</h3>
+              <h3 className="text-xl font-semibold mb-4 text-amber-400">노동법 AI 챗봇</h3>
               <p className="text-gray-300 mb-4">
-                자연어 처리 기술을 활용한 맞춤형 AI 챗봇을 개발합니다. 고객 응대, 학습 지원, 정보 제공 등 다양한 용도로
+                자연어 처리 기술을 활용한 노동법 AI 챗봇을 개발합니다. 근로자 상담, 노무 질의응답, 규정 안내 등 다양한 용도로
                 활용할 수 있습니다.
               </p>
               <div className="flex items-center justify-between">
@@ -201,10 +199,9 @@ export default function ServicesPage() {
             </div>
 
             <div className="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 hover:border-amber-500/50 transition-all duration-300">
-              <h3 className="text-xl font-semibold mb-4 text-amber-400">예측 분석 시스템</h3>
+              <h3 className="text-xl font-semibold mb-4 text-amber-400">인건비 예측 시스템</h3>
               <p className="text-gray-300 mb-4">
-                머신러닝 알고리즘을 활용한 예측 분석 시스템을 개발합니다. 학생 성적 예측, 입시 결과 예측, 학습 성과 예측
-                등 교육 분야에 특화된 예측 모델을 제공합니다.
+                머신러닝 알고리즘을 활용한 인건비 예측 시스템을 개발합니다. 이직률 예측, 인건비 변동 분석, 인력 수급 예측 등 HR 분야에 특화된 예측 모델을 제공합니다.
               </p>
               <div className="flex items-center justify-between">
                 <p className="text-green-400 font-medium">1,000만원 ~ 5,000만원</p>
@@ -213,37 +210,35 @@ export default function ServicesPage() {
             </div>
 
             <div className="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 hover:border-amber-500/50 transition-all duration-300">
-              <h3 className="text-xl font-semibold mb-4 text-amber-400">자동 채점 시스템</h3>
+              <h3 className="text-xl font-semibold mb-4 text-amber-400">급여/퇴직금 자동계산</h3>
               <p className="text-gray-300 mb-4">
-                AI를 활용한 자동 채점 시스템을 개발합니다. 객관식 문제뿐만 아니라 주관식, 서술형 문제도 자동으로
+                AI를 활용한 급여/퇴직금 자동계산을 개발합니다. 객관식 문제뿐만 아니라 주관식, 서술형 문제도 자동으로
                 채점하여 교사의 업무 부담을 줄입니다.
               </p>
               <p className="text-green-400 font-medium">2,000만원 ~ 8,000만원</p>
             </div>
 
             <div className="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 hover:border-amber-500/50 transition-all duration-300">
-              <h3 className="text-xl font-semibold mb-4 text-amber-400">맞춤형 학습 추천</h3>
+              <h3 className="text-xl font-semibold mb-4 text-amber-400">근로계약서 자동생성</h3>
               <p className="text-gray-300 mb-4">
-                학생의 학습 패턴, 강점, 약점을 분석하여 맞춤형 학습 콘텐츠를 추천하는 AI 시스템을 개발합니다. 개인화된
-                학습 경험을 제공합니다.
+                기업 규모, 업종, 근로 형태에 맞는 근로계약서를 자동으로 생성하는 AI 시스템을 개발합니다. 법적 요건을 충족하는 문서를 즉시 생성합니다.
               </p>
               <p className="text-green-400 font-medium">1,500만원 ~ 7,000만원</p>
             </div>
 
             <div className="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 hover:border-amber-500/50 transition-all duration-300">
-              <h3 className="text-xl font-semibold mb-4 text-amber-400">이미지 인식 솔루션</h3>
+              <h3 className="text-xl font-semibold mb-4 text-amber-400">4대보험 자동처리</h3>
               <p className="text-gray-300 mb-4">
-                컴퓨터 비전 기술을 활용한 이미지 인식 솔루션을 개발합니다. 문서 스캔, 얼굴 인식, 객체 감지 등 다양한
+                컴퓨터 비전 기술을 활용한 4대보험 자동처리을 개발합니다. 문서 스캔, 얼굴 인식, 객체 감지 등 다양한
                 용도로 활용할 수 있습니다.
               </p>
               <p className="text-green-400 font-medium">1,000만원 ~ 5,000만원</p>
             </div>
 
             <div className="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 hover:border-amber-500/50 transition-all duration-300">
-              <h3 className="text-xl font-semibold mb-4 text-amber-400">AI 기반 데이터 분석</h3>
+              <h3 className="text-xl font-semibold mb-4 text-amber-400">HR 데이터 분석</h3>
               <p className="text-gray-300 mb-4">
-                대량의 데이터를 AI로 분석하여 유용한 인사이트를 도출하는 시스템을 개발합니다. 학생 데이터 분석, 학습
-                패턴 분석 등에 활용할 수 있습니다.
+                대량의 인사 데이터를 AI로 분석하여 유용한 인사이트를 도출하는 시스템을 개발합니다. 이직률 분석, 근무패턴 분석, 인력 최적화 등에 활용할 수 있습니다.
               </p>
               <p className="text-green-400 font-medium">2,000만원 ~ 1억원</p>
             </div>
@@ -256,7 +251,7 @@ export default function ServicesPage() {
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white/5 backdrop-blur-md rounded-xl p-8 border border-white/10 hover:border-green-500/50 transition-all duration-300">
               <h3 className="text-2xl font-semibold mb-4 text-green-400">스타터 패키지</h3>
-              <p className="text-gray-300 mb-6">소규모 교육 기관이나 개인 교사를 위한 기본 패키지입니다.</p>
+              <p className="text-gray-300 mb-6">소규모 사업장이나 스타트업을 위한 기본 패키지입니다.</p>
               <ul className="space-y-3 text-gray-300 mb-8">
                 <li className="flex items-start">
                   <span className="text-green-400 mr-2">✓</span>
@@ -289,7 +284,7 @@ export default function ServicesPage() {
                 인기 패키지
               </div>
               <h3 className="text-2xl font-semibold mb-4 text-green-400">프로 패키지</h3>
-              <p className="text-gray-300 mb-6">중소규모 학원이나 교육 기관을 위한 종합 패키지입니다.</p>
+              <p className="text-gray-300 mb-6">중소기업 인사팀을 위한 종합 노무관리 패키지입니다.</p>
               <ul className="space-y-3 text-gray-300 mb-8">
                 <li className="flex items-start">
                   <span className="text-green-400 mr-2">✓</span>
@@ -301,7 +296,7 @@ export default function ServicesPage() {
                 </li>
                 <li className="flex items-start">
                   <span className="text-green-400 mr-2">✓</span>
-                  학생 관리 시스템
+                  근로자 관리 시스템
                 </li>
                 <li className="flex items-start">
                   <span className="text-green-400 mr-2">✓</span>
@@ -327,15 +322,15 @@ export default function ServicesPage() {
 
             <div className="bg-white/5 backdrop-blur-md rounded-xl p-8 border border-white/10 hover:border-green-500/50 transition-all duration-300">
               <h3 className="text-2xl font-semibold mb-4 text-green-400">엔터프라이즈 패키지</h3>
-              <p className="text-gray-300 mb-6">대규모 교육 기관이나 에듀테크 기업을 위한 고급 패키지입니다.</p>
+              <p className="text-gray-300 mb-6">대기업 HR 부서를 위한 고급 인사관리 패키지입니다.</p>
               <ul className="space-y-3 text-gray-300 mb-8">
                 <li className="flex items-start">
                   <span className="text-green-400 mr-2">✓</span>
-                  맞춤형 교육 플랫폼
+                  맞춤형 인사관리 플랫폼
                 </li>
                 <li className="flex items-start">
                   <span className="text-green-400 mr-2">✓</span>
-                  종합 학습 관리 시스템(LMS)
+                  종합 인사관리 시스템(HRMS)
                 </li>
                 <li className="flex items-start">
                   <span className="text-green-400 mr-2">✓</span>
@@ -343,11 +338,11 @@ export default function ServicesPage() {
                 </li>
                 <li className="flex items-start">
                   <span className="text-green-400 mr-2">✓</span>
-                  AI 기반 학습 분석 및 추천
+                  AI 기반 인건비 분석 및 예측
                 </li>
                 <li className="flex items-start">
                   <span className="text-green-400 mr-2">✓</span>
-                  실시간 화상 수업 시스템
+                  실시간 노무 상담 시스템
                 </li>
                 <li className="flex items-start">
                   <span className="text-green-400 mr-2">✓</span>

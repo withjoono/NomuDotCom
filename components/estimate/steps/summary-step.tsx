@@ -77,8 +77,8 @@ export default function SummaryStep({ result, onReset }: SummaryStepProps) {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-2xl">🐢</span>
-                <span className="text-xl font-bold">거북닷컴</span>
+                <span className="text-2xl">🤖</span>
+                <span className="text-xl font-bold">노무닷컴</span>
               </div>
               <p className="text-sm text-gray-400">소프트웨어 개발 전문 회사</p>
             </div>

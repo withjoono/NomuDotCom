@@ -15,9 +15,9 @@ export default function HowWeWorkPage() {
           </p>
         </section>
 
-        {/* 거북닷컴의 개발 절차 섹션 */}
+        {/* 노무닷컴의 개발 절차 섹션 */}
         <section className="min-h-screen flex flex-col justify-center py-20">
-          <h2 className="text-3xl font-bold mb-6 text-blue-400">거북닷컴의 개발 절차</h2>
+          <h2 className="text-3xl font-bold mb-6 text-blue-400">노무닷컴의 개발 절차</h2>
           <p className="text-gray-300 mb-8">
             저희는 어떤 제품이든, 3개월 내에, MVP제품을 제공하여, 의뢰인이 운영할 수 있도록 합니다. 그리고 9개월 동안,
             의뢰인이 제품을 사용하시면서, 피드백, 수정 사항 등을 주시면, 이를 기반으로 계속 제품을 업데이트하여,
@@ -164,9 +164,9 @@ export default function HowWeWorkPage() {
           </div>
         </section>
 
-        {/* 거북닷컴의 차별적인 개발 방식 섹션 */}
+        {/* 노무닷컴의 차별적인 개발 방식 섹션 */}
         <section className="min-h-screen flex flex-col justify-center py-20">
-          <h2 className="text-3xl font-bold mb-6 text-green-400">거북닷컴의 차별적인 개발 방식</h2>
+          <h2 className="text-3xl font-bold mb-6 text-green-400">노무닷컴의 차별적인 개발 방식</h2>
           <p className="text-gray-300 mb-8">
             저희는 기존 방식의 문제점을 해결하고, 의뢰인 중심의 유연한 개발 과정을 제공합니다. 개선된 방식과 그 장점은
             다음과 같습니다:
@@ -241,10 +241,10 @@ export default function HowWeWorkPage() {
           </div>
         </section>
 
-        {/* 왜 거북닷컴을 선택해야 할까요? 섹션 */}
+        {/* 왜 노무닷컴을 선택해야 할까요? 섹션 */}
         <section className="min-h-screen flex flex-col justify-center py-20">
-          <h2 className="text-3xl font-bold mb-6 text-blue-400">왜 거북닷컴을 선택해야 할까요?</h2>
-          <p className="text-gray-300 mb-8">저희 거북닷컴의 개발 방식은 의뢰인의 편의를 최우선으로 고려합니다:</p>
+          <h2 className="text-3xl font-bold mb-6 text-blue-400">왜 노무닷컴을 선택해야 할까요?</h2>
+          <p className="text-gray-300 mb-8">저희 노무닷컴의 개발 방식은 의뢰인의 편의를 최우선으로 고려합니다:</p>
 
           <div className="bg-white/5 backdrop-blur-md rounded-xl p-8 border border-white/10">
             <ul className="space-y-4">
@@ -268,7 +268,7 @@ export default function HowWeWorkPage() {
 
             <p className="text-gray-300 mt-6">
               기존 외주 방식의 불편함을 겪으셨다면, 저희와 함께 부담 없이 아이디어를 현실로 만들어 보세요. 의뢰인의
-              비전을 최우선으로 생각하는 거북닷컴이 최적의 파트너가 되겠습니다!
+              비전을 최우선으로 생각하는 노무닷컴이 최적의 파트너가 되겠습니다!
             </p>
           </div>
         </section>
@@ -277,7 +277,7 @@ export default function HowWeWorkPage() {
         <section className="min-h-screen flex flex-col justify-center py-20">
           <h2 className="text-3xl font-bold mb-6">지금 바로 시작하세요</h2>
           <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-            아이디어만 있으시다면, 거북닷컴과 함께 완성도 높은 제품을 만들어보세요.
+            아이디어만 있으시다면, 노무닷컴과 함께 완성도 높은 제품을 만들어보세요.
           </p>
           <a
             href="/contact"

@@ -265,7 +265,7 @@ export default function SoftwareTechStackPage() {
         <div className="text-center">
           <h2 className="text-3xl font-bold mb-6">최신 기술로 프로젝트를 시작하세요</h2>
           <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-            거북닷컴의 다양한 기술 스택을 활용하여 귀하의 비즈니스에 최적화된 솔루션을 제공해 드립니다.
+            노무닷컴의 다양한 기술 스택을 활용하여 기업 인사/노무 분야에 최적화된 솔루션을 제공해 드립니다.
           </p>
           <a
             href="/contact"

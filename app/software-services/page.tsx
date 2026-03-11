@@ -44,7 +44,7 @@ export default function SoftwareServicesPage() {
             소프트웨어 서비스
           </h1>
           <p className="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
-            거북닷컴은 다양한 소프트웨어 개발 서비스를 제공합니다. 최신 기술과 전문 지식을 활용하여 고객의 요구에 맞는
+            노무닷컴은 노무 분야에 특화된 소프트웨어 개발 서비스를 제공합니다. 최신 기술과 노무 전문 지식을 활용하여 기업의 인사관리 요구에 맞는
             최적의 솔루션을 제공합니다.
           </p>
         </div>
@@ -556,7 +556,7 @@ export default function SoftwareServicesPage() {
         <div className="text-center">
           <h2 className="text-3xl font-bold mb-6">맞춤형 소프트웨어 솔루션이 필요하신가요?</h2>
           <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-            거북닷컴은 고객의 요구사항에 맞는 최적의 소프트웨어 솔루션을 제공합니다. 지금 바로 문의하여 자세한 상담을
+            노무닷컴은 고객의 요구사항에 맞는 최적의 소프트웨어 솔루션을 제공합니다. 지금 바로 문의하여 자세한 상담을
             받아보세요.
           </p>
           <a

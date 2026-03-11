@@ -166,7 +166,7 @@ export function AIEstimateChat() {
     } catch (error) {
       console.error('Failed to load initial message:', error)
       addAssistantMessage(
-        '안녕하세요! 거북닷컴 AI 견적 어시스턴트입니다 🐢\n\n어떤 프로젝트를 만들고 싶으신가요?\n간단히 설명해 주시면 맞춤 견적을 도와드릴게요!'
+        '안녕하세요! 노무닷컴 AI 견적 어시스턴트입니다 🤖\n\n어떤 인사/노무관리 시스템이 필요하신가요?\n간단히 설명해 주시면 맞춤 견적을 도와드릴게요!'
       )
     } finally {
       setLoading(false)
@@ -284,7 +284,7 @@ export function AIEstimateChat() {
             </div>
             <div>
               <h2 className="font-semibold">AI 견적 어시스턴트</h2>
-              <p className="text-xs text-muted-foreground">거북닷컴</p>
+              <p className="text-xs text-muted-foreground">노무닷컴</p>
             </div>
           </div>
           <Button

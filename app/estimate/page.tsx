@@ -92,7 +92,7 @@ export default function EstimatePage() {
               AI 견적은 참고용이며, 실제 견적은 상담 후 확정됩니다.
             </p>
             <p className="mt-1">
-              문의: contact@geobuk.com | 02-1234-5678
+              문의: contact@nomu.com | 070-4448-6960
             </p>
           </div>
         </div>

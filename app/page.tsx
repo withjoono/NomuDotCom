@@ -196,12 +196,12 @@ export default function MainPage() {
           <Link href="/" className="flex items-center gap-2">
             <div>
               <img
-                src="/geobuk-logo.png"
-                alt="거북닷컴 로고"
+                src="/nomu-logo.png"
+                alt="노무닷컴 로고"
                 className="w-12 h-12 object-contain"
               />
             </div>
-            <span className="text-xl font-bold text-white">거북닷컴</span>
+            <span className="text-xl font-bold text-white">노무닷컴</span>
           </Link>
 
           {/* 데스크톱 네비게이션 메뉴 부분 수정 */}
@@ -267,7 +267,7 @@ export default function MainPage() {
               </button>
               <div className="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-[#0a0a1a] border border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
                 <div className="py-1">
-                  <Link href="/policy-fund" className="block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400">
+                  <Link href="https://nomutalk.web.app" className="block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400">
                     Policy Fund
                   </Link>
                 </div>
@@ -407,7 +407,7 @@ export default function MainPage() {
                 {consultingOpen && (
                   <div className="mt-4 flex flex-col items-center gap-4 pl-4">
                     <Link
-                      href="/policy-fund"
+                      href="https://nomutalk.web.app"
                       className="text-lg hover:text-blue-400 transition-colors"
                       onClick={() => setMobileMenuOpen(false)}
                     >
@@ -511,7 +511,7 @@ export default function MainPage() {
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               <span className="bg-gradient-to-r from-blue-400 to-purple-500 text-transparent bg-clip-text">
-                거북닷컴
+                노무닷컴
               </span>
             </motion.h1>
 
@@ -521,12 +521,12 @@ export default function MainPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              아이디어만 주시면 기획부터 개발까지 해드립니다
+              노무 분야 디지털 혁신, AI로 완성하다
             </motion.p>
 
             <Button className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white rounded-full px-8 py-4 text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
               <Link href="/contact" className="text-white flex items-center gap-2">
-                Connect With Us
+                무료 상담 시작하기
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>
@@ -553,14 +553,14 @@ export default function MainPage() {
           >
             <div className="flex items-center gap-2 mb-8">
               <div className="w-2 h-2 rounded-full bg-blue-500"></div>
-              <h2 className="text-xl text-blue-400">우리의 작업 방식</h2>
+              <h2 className="text-xl text-blue-400">개발 프로세스</h2>
             </div>
 
             <h2 className="text-4xl md:text-5xl font-bold mb-8 bg-gradient-to-r from-white to-blue-200 text-transparent bg-clip-text">
-              거북닷컴의 개발 절차
+              노무닷컴의 개발 절차
             </h2>
             <p className="text-xl text-gray-300 mb-12">
-              저희는 고객의 부담은 최소화하고 만족도는 극대화하는 독창적인 개발 방식을 가지고 있습니다.
+              기업 인사관리 시스템부터 노동법 AI 솔루션까지, 노무 분야에 특화된 개발 프로세스로 진행합니다.
             </p>
 
             <div className="space-y-8">
@@ -575,8 +575,7 @@ export default function MainPage() {
                   <div className="flex-grow">
                     <h2 className="text-2xl font-semibold mb-4 text-blue-400">아이디어 수집</h2>
                     <p className="text-gray-300 mb-6">
-                      의뢰인은 개발하고 싶은 아이디어를 간단히 말로 전달하기만 하면 됩니다. 복잡한 기획 문서나 전문
-                      지식은 필요 없습니다. 저희가 모든 기획을 대신합니다.
+                      기업의 인사/노무 관련 업무 과제를 말씀해 주시면 됩니다. 복잡한 기획 문서나 기술 지식은 필요 없습니다. 저희가 노무 분야 전문성을 바탕으로 기획을 대신합니다.
                     </p>
                     <div className="flex flex-wrap gap-3">
                       <span className="text-sm bg-[#131313] text-gray-300 px-3 py-1 rounded-full">간편한 시작</span>
@@ -597,7 +596,7 @@ export default function MainPage() {
                   <div className="flex-grow">
                     <h2 className="text-2xl font-semibold mb-4 text-amber-400">프로토타입 구현 및 수정 (1주일 이내)</h2>
                     <p className="text-gray-300 mb-6">
-                      전달받은 아이디어를 바탕으로 저희가 프로토타입을 빠르게 구현해 제공합니다. 이를 확인한 후 수정
+                      요구사항을 바탕으로 인사관리 시스템의 프로토타입을 빠르게 구현해 제공합니다. 이를 확인한 후 수정
                       사항을 말씀해 주시면 훨씬 편하고 쉽게 반영할 수 있습니다.
                     </p>
                     <div className="flex flex-wrap gap-3">
@@ -720,15 +719,15 @@ export default function MainPage() {
                 },
                 {
                   icon: Smartphone,
-                  title: "모바일앱 개발",
-                  desc: "iOS 및 Android 앱, 크로스 플랫폼 개발, 앱 스토어 최적화 등 모바일 솔루션을 제공합니다.",
+                  title: "노무 모바일앱 개발",
+                  desc: "근태관리 앱, 급여명세서 앱, 전자근로계약서 앱 등 노무 분야 모바일 솔루션을 제공합니다.",
                   price: "100만원 ~ 5,000만원",
                   color: "from-purple-500 to-pink-400",
                 },
                 {
                   icon: Brain,
                   title: "AI 솔루션",
-                  desc: "머신러닝 통합, 자연어 처리, 예측 분석 등 인공지능 기술을 활용한 솔루션을 제공합니다.",
+                  desc: "노동법 AI 자동상담, 급여/퇴직금 자동계산, 4대보험 자동처리 등 노무 AI 솔루션을 제공합니다.",
                   price: "500만원 ~ 1억원",
                   color: "from-amber-500 to-orange-400",
                 },
@@ -960,15 +959,15 @@ export default function MainPage() {
             </div>
 
             <h2 className="text-4xl md:text-5xl font-bold mb-12 bg-gradient-to-r from-white to-green-200 text-transparent bg-clip-text">
-              거북닷컴의 차별점
+              노무닷컴의 차별점
             </h2>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[
                 {
                   icon: BookOpen,
-                  title: "교육 분야 전문성",
-                  desc: "교육 플랫폼과 홈페이지 개발에만 집중하여 높은 전문성 유지",
+                  title: "노무 분야 전문성",
+                  desc: "노무관리 플랫폼과 인사시스템 개발에 집중하여 높은 전문성 유지",
                   color: "from-blue-500 to-cyan-400",
                 },
                 {
@@ -986,19 +985,19 @@ export default function MainPage() {
                 {
                   icon: Zap,
                   title: "최신 기술력",
-                  desc: "카이스트 교수팀과 협업하여 생성형 AI 기술 적용",
+                  desc: "최신 생성형 AI 기술로 노동법 상담 및 인사관리 자동화 구현",
                   color: "from-purple-500 to-pink-400",
                 },
                 {
                   icon: Award,
                   title: "대표의 독보적인 경험",
-                  desc: "20년간의 학원 운영 경험과 IT 스타트업 창업 경험 보유",
+                  desc: "노무 분야 실무 경험과 IT 스타트업 창업 경험 보유",
                   color: "from-red-500 to-orange-400",
                 },
                 {
                   icon: Rocket,
                   title: "빠른 개발 속도",
-                  desc: "교육 분야에 특화된 경험으로 일반적인 개발보다 빠른 프로젝트 완료",
+                  desc: "노무 분야에 특화된 경험으로 일반적인 개발보다 빠른 프로젝트 완료",
                   color: "from-indigo-500 to-blue-400",
                 },
               ].map((advantage, index) => (
@@ -1043,9 +1042,9 @@ export default function MainPage() {
         </div>
       </section>
 
-      {/* Academy Partnership Section */}
+      {/* 노무톡 Section */}
       <section className="min-h-screen py-20 relative">
-        {/* Academy Section Background Elements */}
+        {/* NomuTalk Section Background Elements */}
         <motion.div
           className="absolute top-1/4 right-1/5 w-[350px] h-[350px] bg-orange-500/10 rounded-full blur-[120px] z-0"
           animate={{
@@ -1080,11 +1079,11 @@ export default function MainPage() {
           >
             <div className="flex items-center gap-2 mb-8">
               <div className="w-2 h-2 rounded-full bg-orange-500"></div>
-              <h2 className="text-xl text-orange-400">Academy Partnership</h2>
+              <h2 className="text-xl text-orange-400">NomuTalk AI</h2>
             </div>
 
             <h2 className="text-4xl md:text-5xl font-bold mb-12 bg-gradient-to-r from-white to-orange-200 text-transparent bg-clip-text">
-              산학 연계로 더 나은 가치를 제공합니다
+              노무톡 — AI 노동법 자동상담 서비스
             </h2>
 
             <div className="relative mb-16">
@@ -1112,11 +1111,11 @@ export default function MainPage() {
                 <div className="relative z-10">
                   <div className="flex items-center gap-4 mb-8">
                     <div className="w-16 h-16 rounded-full bg-gradient-to-r from-orange-500 to-cyan-600 flex items-center justify-center">
-                      <BookOpen className="w-8 h-8 text-white" />
+                      <MessageSquare className="w-8 h-8 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-3xl font-bold mb-2">개발자 양성 학원과의 시너지</h3>
-                      <p className="text-gray-300">더 저렴한 비용으로 더 우월한 프로덕트를</p>
+                      <h3 className="text-3xl font-bold mb-2">AI 기반 노동법 자동상담</h3>
+                      <p className="text-gray-300">근로자와 기업 모두를 위한 24시간 노동법 AI 상담</p>
                     </div>
                   </div>
 
@@ -1127,13 +1126,13 @@ export default function MainPage() {
                     >
                       <div className="flex items-start gap-4">
                         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center flex-shrink-0">
-                          <PiggyBank className="w-6 h-6 text-white" />
+                          <Brain className="w-6 h-6 text-white" />
                         </div>
                         <div>
-                          <h4 className="text-xl font-semibold mb-2 text-orange-400">경쟁력 있는 가격</h4>
+                          <h4 className="text-xl font-semibold mb-2 text-orange-400">RAG 기반 법률 검색</h4>
                           <p className="text-gray-300">
-                            자체 개발자 양성 학원을 통해 우수한 인재를 확보하고, 이를 통해 개발 비용을 절감하여 고객에게
-                            더 합리적인 가격을 제공합니다.
+                            근로기준법, 노동관계법 등 최신 법률 데이터를 기반으로 정확한 법률 정보를 제공합니다. 
+                            Gemini AI와 RAG 기술을 결합하여 신뢰할 수 있는 답변을 생성합니다.
                           </p>
                         </div>
                       </div>
@@ -1145,13 +1144,13 @@ export default function MainPage() {
                     >
                       <div className="flex items-start gap-4">
                         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-400 flex items-center justify-center flex-shrink-0">
-                          <Award className="w-6 h-6 text-white" />
+                          <Globe className="w-6 h-6 text-white" />
                         </div>
                         <div>
-                          <h4 className="text-xl font-semibold mb-2 text-cyan-400">검증된 실력</h4>
+                          <h4 className="text-xl font-semibold mb-2 text-cyan-400">이슈 분석 & 시각화</h4>
                           <p className="text-gray-300">
-                            실무 중심의 교육 커리큘럼을 통해 배출된 개발자들이 실제 프로젝트에 투입되어 높은 품질의
-                            결과물을 만들어냅니다.
+                            근로자의 상담 내용을 분석하여 핵심 노동 이슈를 자동으로 도출하고, 
+                            직관적인 그래프로 시각화합니다. 복잡한 노동 문제를 한눈에 파악할 수 있습니다.
                           </p>
                         </div>
                       </div>
@@ -1166,10 +1165,10 @@ export default function MainPage() {
                           <Rocket className="w-6 h-6 text-white" />
                         </div>
                         <div>
-                          <h4 className="text-xl font-semibold mb-2 text-purple-400">지속적인 성장</h4>
+                          <h4 className="text-xl font-semibold mb-2 text-purple-400">자동 문서 생성</h4>
                           <p className="text-gray-300">
-                            산학 연계를 통해 최신 기술 트렌드를 교육에 반영하고, 이를 실제 프로젝트에 적용하여
-                            지속적으로 발전하는 개발 환경을 구축합니다.
+                            상담 결과를 바탕으로 진정서, 탄원서 등 노동 관련 문서를 자동으로 생성합니다. 
+                            전문가 수준의 문서를 즉시 다운로드할 수 있습니다.
                           </p>
                         </div>
                       </div>
@@ -1179,23 +1178,23 @@ export default function MainPage() {
                   <div className="bg-gradient-to-r from-orange-500/10 to-cyan-500/10 rounded-xl p-8 border border-white/10">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                       <div className="flex-1">
-                        <h4 className="text-2xl font-bold mb-2 text-orange-400">연계 학원: G코딩학원</h4>
+                        <h4 className="text-2xl font-bold mb-2 text-orange-400">노무톡 체험하기</h4>
                         <p className="text-gray-300 mb-4">
-                          실무 중심의 개발자 양성 교육 기관으로, 거북닷컴과 함께 우수한 개발 인재를 배출하고 있습니다.
+                          지금 바로 노무톡을 체험해 보세요. 퇴직금, 연차, 해고 등 다양한 노동법 상담이 가능합니다.
                         </p>
                         <div className="flex items-center gap-2 text-sm text-gray-400">
-                          <Globe className="w-4 h-4" />
-                          <span>www.gcodingedu.kr</span>
+                          <MessageSquare className="w-4 h-4" />
+                          <span>24시간 무료 AI 상담 제공</span>
                         </div>
                       </div>
                       <Button className="bg-gradient-to-r from-orange-500 to-cyan-600 hover:from-orange-600 hover:to-cyan-700 text-white rounded-full px-8 py-3 text-lg transition-all duration-300 transform hover:scale-105 shadow-lg">
                         <a
-                          href="https://www.gcodingedu.kr"
+                          href="https://nomutalk.web.app"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center gap-2"
                         >
-                          G코딩학원 바로가기
+                          노무톡 바로가기
                           <ArrowRight className="w-5 h-5" />
                         </a>
                       </Button>
@@ -1204,141 +1203,6 @@ export default function MainPage() {
                 </div>
               </motion.div>
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Policy Fund Section */}
-      <section className="min-h-screen py-20 relative">
-        {/* Policy Fund Section Background Elements */}
-        <motion.div
-          className="absolute top-1/5 left-1/4 w-[300px] h-[300px] bg-blue-500/10 rounded-full blur-[110px] z-0"
-          animate={{
-            scale: [0.95, 1.15, 0.95],
-            opacity: [0.2, 0.35, 0.2],
-          }}
-          transition={{
-            duration: 17,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "linear",
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/5 right-1/4 w-[350px] h-[350px] bg-purple-500/10 rounded-full blur-[120px] z-0"
-          animate={{
-            x: [30, -30, 30],
-            y: [-20, 20, -20],
-            opacity: [0.15, 0.3, 0.15],
-          }}
-          transition={{
-            duration: 23,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "linear",
-          }}
-        />
-        <div className="container mx-auto px-4 z-10 relative">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
-            variants={sectionVariants}
-          >
-            <div className="flex items-center gap-2 mb-8">
-              <div className="w-2 h-2 rounded-full bg-pink-500"></div>
-              <h2 className="text-xl text-pink-400">Policy Fund Consulting</h2>
-            </div>
-
-            <h2 className="text-4xl md:text-5xl font-bold mb-12 bg-gradient-to-r from-white to-pink-200 text-transparent bg-clip-text">
-              국가지원금으로, 원하는 플랫폼을 구축하세요
-            </h2>
-
-            <div className="relative mb-16">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-3xl blur-xl"></div>
-              <motion.div
-                className="relative bg-white/5 backdrop-blur-md rounded-xl p-8 border border-white/10 overflow-hidden"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
-              >
-                <motion.div
-                  className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-[100px]"
-                  animate={{
-                    scale: [1, 1.2, 1],
-                    opacity: [0.3, 0.5, 0.3],
-                  }}
-                  transition={{
-                    duration: 8,
-                    repeat: Number.POSITIVE_INFINITY,
-                    ease: "easeInOut",
-                  }}
-                />
-
-                <div className="relative z-10">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
-                      <DollarSign className="w-8 h-8 text-white" />
-                    </div>
-                    <h2 className="text-3xl font-medium">
-                      국가 지원금 소개 <span className="text-blue-400">(갚을 필요 없는 돈)</span>
-                    </h2>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-8 mb-8">
-                    <motion.div
-                      className="bg-white/5 rounded-xl p-6 hover:border hover:border-blue-500/50 transition-all duration-300"
-                      whileHover={{ scale: 1.02 }}
-                    >
-                      <h3 className="text-xl font-medium mb-2 flex items-center">
-                        <Award className="w-5 h-5 text-blue-400 mr-2" />
-                        예비창업패키지
-                      </h3>
-                      <p className="text-gray-300 mb-4">최대 1억원 (평균 5천만원) 지원</p>
-                    </motion.div>
-
-                    <motion.div
-                      className="bg-white/5 rounded-xl p-6 hover:border hover:border-blue-500/50 transition-all duration-300"
-                      whileHover={{ scale: 1.02 }}
-                    >
-                      <h3 className="text-xl font-medium mb-2 flex items-center">
-                        <Award className="w-5 h-5 text-blue-400 mr-2" />
-                        초기창업패키지
-                      </h3>
-                      <p className="text-gray-300 mb-4">최대 1억원 (평균 7천만원) 지원</p>
-                    </motion.div>
-                  </div>
-
-                  <motion.div
-                    className="bg-white/5 rounded-xl p-6 mb-8 hover:border hover:border-blue-500/50 transition-all duration-300"
-                    whileHover={{ scale: 1.01 }}
-                  >
-                    <h3 className="text-xl font-medium mb-4 flex items-center">
-                      <Building className="w-5 h-5 text-blue-400 mr-2" />
-                      거북닷컴 솔루션
-                    </h3>
-                    <p className="text-gray-300 mb-4">
-                      거북닷컴은 5년간 교육과 입시분야쪽 개발해 놓은 플랫폼들이 많습니다. 그 중, 당장 이달부터 수익을 낼
-                      수 있는, 수시/정시 예측 플랫폼을 이식해 드리겠습니다.
-                    </p>
-                  </motion.div>
-                </div>
-              </motion.div>
-            </div>
-
-            <motion.div
-              className="mt-12 text-center"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ delay: 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Button className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white rounded-full px-8 py-3 text-lg">
-                <Link href="/policy-fund" className="flex items-center gap-2">
-                  정책자금 컨설팅 자세히 보기
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
-              </Button>
-            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -1385,19 +1249,19 @@ export default function MainPage() {
                 {
                   icon: Phone,
                   title: "연락처",
-                  info: "010-2518-7139",
+                  info: "070-4448-6960",
                   color: "bg-gradient-to-br from-blue-500 to-cyan-400",
                 },
                 {
                   icon: MessageSquare,
                   title: "이메일",
-                  info: "withjuno@naver.com",
+                  info: "contact@nomu.com",
                   color: "bg-gradient-to-br from-purple-500 to-pink-400",
                 },
                 {
                   icon: Building,
                   title: "주소",
-                  info: "대전광역시 서구 한밭대로 707번길 15, 6층",
+                  info: "대전광역시 서구 청사로 228, 11층 1110호",
                   color: "bg-gradient-to-br from-amber-500 to-orange-400",
                 },
               ].map((contact, index) => (
@@ -1426,17 +1290,17 @@ export default function MainPage() {
       <footer className="bg-[#000011]/70 backdrop-blur-md py-16 relative z-10 border-t border-white/10">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-16">
-            {/* 거북닷컴 섹션 */}
+            {/* 노무닷컴 섹션 */}
             <div>
               <div className="flex items-center gap-2 mb-6">
                 <img
-                  src="/geobuk-logo.png"
-                  alt="거북닷컴 로고"
+                  src="/nomu-logo.png"
+                  alt="노무닷컴 로고"
                   className="w-12 h-12 object-contain"
                 />
-                <span className="text-xl font-bold text-white">거북닷컴</span>
+                <span className="text-xl font-bold text-white">노무닷컴</span>
               </div>
-              <p className="text-[#999999] mb-8">교육 플랫폼 전문 개발사, 거북닷컴이 함께합니다.</p>
+              <p className="text-[#999999] mb-8">기업 인사/노무 분야 디지털 혁신 파트너, 노무닷컴이 함께합니다.</p>
             </div>
 
             {/* 서비스 섹션 */}
@@ -1481,8 +1345,8 @@ export default function MainPage() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/policy-fund" className="text-gray-400 hover:text-white transition-colors">
-                    정책자금 컨설팅
+                  <Link href="https://nomutalk.web.app" className="text-gray-400 hover:text-white transition-colors">
+                    노무톡 AI 상담
                   </Link>
                 </li>
               </ul>
@@ -1492,17 +1356,18 @@ export default function MainPage() {
             <div>
               <h3 className="text-lg font-medium mb-6">회사 정보</h3>
               <ul className="space-y-4">
-                <li className="text-gray-400">거북닷컴</li>
-                <li className="text-gray-400">사업자등록번호: 297-24-02011</li>
-                <li className="text-gray-400">대전광역시 서구 한밭대로 707번길 15, 6층</li>
-                <li className="text-gray-400">연락처: 042-484-3356</li>
-                <li className="text-gray-400">대표: 강준호</li>
+                <li className="text-gray-400">(주)청사에이아이&nbsp;&nbsp;대표 : 성시웅</li>
+                <li className="text-gray-400">사업자번호 512-88-03060</li>
+                <li className="text-gray-400">개업연월일 : 2024년 09월 12일&nbsp;&nbsp;법인등록번호 160111-0700462</li>
+                <li className="text-gray-400">사업장 : 대전광역시 서구 청사로 228, 11층 1110호, 우편번호 35209</li>
+                <li className="text-gray-400">업태 : 정보통신업, 종목 : 응용 소프트웨어 개발업</li>
+                <li className="text-gray-400">연락처 : 070-4448-6960</li>
               </ul>
             </div>
           </div>
 
           <div className="flex flex-col md:flex-row justify-between items-center border-t border-white/10 pt-8">
-            <p className="text-blue-200 text-sm mb-4 md:mb-0">© 2024 거북. 모든 권리 보유.</p>
+            <p className="text-blue-200 text-sm mb-4 md:mb-0">© 2024 (주)청사에이아이. 모든 권리 보유.</p>
             <div className="flex gap-6">
               <Link href="/terms" className="text-blue-200 text-sm hover:text-white transition-colors">
                 이용약관

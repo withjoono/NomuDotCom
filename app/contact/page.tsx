@@ -74,8 +74,8 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="text-lg font-medium mb-1">전화</h3>
-                      <p className="text-gray-300">010-2518-7139</p>
-                      <p className="text-gray-300">042-484-3356</p>
+                      <p className="text-gray-300">070-4448-6960</p>
+                      <p className="text-gray-300">070-4448-6960</p>
                     </div>
                   </div>
 
@@ -85,7 +85,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="text-lg font-medium mb-1">이메일</h3>
-                      <p className="text-gray-300">withjuno@naver.com</p>
+                      <p className="text-gray-300">contact@nomu.com</p>
                     </div>
                   </div>
 
@@ -95,7 +95,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="text-lg font-medium mb-1">주소</h3>
-                      <p className="text-gray-300">대전광역시 서구 한밭대로 707번길 15, 6층</p>
+                      <p className="text-gray-300">대전광역시 서구 청사로 228, 11층 1110호</p>
                     </div>
                   </div>
 
@@ -105,7 +105,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="text-lg font-medium mb-1">카카오톡</h3>
-                      <p className="text-gray-300">withjuno</p>
+                      <p className="text-gray-300">nomuai</p>
                     </div>
                   </div>
                 </div>
