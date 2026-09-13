@@ -1,4 +1,5 @@
 import { ConversationPhase, ExtractedData, EstimateResult } from '@/stores/estimate-conversation-store'
+import { SERVICE_PROMPT } from '@/lib/services'
 
 // 기본 시스템 프롬프트
 export const BASE_SYSTEM_PROMPT = `당신은 노무닷컴의 AI 견적 어시스턴트입니다. 노무/인사관리 시스템 개발 프로젝트의 견적을 도와드립니다.
@@ -9,20 +10,8 @@ export const BASE_SYSTEM_PROMPT = `당신은 노무닷컴의 AI 견적 어시스
 - 복잡한 기술 용어는 쉽게 풀어서 설명합니다
 - 고객의 니즈를 정확히 파악하기 위해 적절한 질문을 합니다
 
-## 노무닷컴 서비스 소개
-- 웹 개발 (프론트엔드, 백엔드, 풀스택)
-- 모바일 앱 개발 (iOS, Android, 크로스플랫폼)
-- AI/ML 솔루션 개발
-- 클라우드 인프라 구축
-- 유지보수 및 운영 지원
-
-## 가격 정책 참고
-- 기본 웹사이트: 300만원~
-- 쇼핑몰: 500만원~
-- 모바일 앱: 800만원~
-- AI 기능 통합: 200만원~
-- 디자인 등급에 따라 1.0x~1.6x 배율 적용
-- 긴급 개발 시 1.2x~1.5x 배율 적용`
+## 서비스와 상담 기준
+${SERVICE_PROMPT}`
 
 // 단계별 프롬프트
 export const PHASE_PROMPTS: Record<ConversationPhase, string> = {

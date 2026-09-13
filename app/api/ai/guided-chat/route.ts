@@ -6,6 +6,7 @@ import {
   PROJECT_BASE_PRICES,
 } from '@/lib/ai/prompts/guided-conversation'
 import type { ConversationPhase, ExtractedData, EstimateResult } from '@/stores/estimate-conversation-store'
+import { saveEstimateLead } from '@/lib/leads'
 
 // Gemini 클라이언트
 const apiKey = process.env.GEMINI_API_KEY
@@ -17,6 +18,7 @@ const MODEL_NAME = 'gemini-2.0-flash-exp'
 interface RequestBody {
   message: string
   phase: ConversationPhase
+  sessionId?: string
   history: { role: 'user' | 'assistant'; content: string }[]
   extractedData: ExtractedData
   currentEstimate: EstimateResult | null
@@ -168,7 +170,7 @@ export async function POST(request: Request) {
     }
 
     const body: RequestBody = await request.json()
-    const { message, phase, history, extractedData, currentEstimate } = body
+    const { sessionId, message, phase, history, extractedData, currentEstimate } = body
 
     // 첫 메시지인 경우 (greeting 단계에서 히스토리 없음)
     const isFirstMessage = phase === 'greeting' && history.length === 0
@@ -191,6 +193,18 @@ export async function POST(request: Request) {
     const activePhase = transitionResult.shouldTransition && transitionResult.nextPhase
       ? transitionResult.nextPhase
       : phase
+
+    // 상담 진행 상황 저장 (응답 스트리밍을 막지 않도록 대기하지 않습니다)
+    if (sessionId) {
+      void saveEstimateLead({
+        sessionId,
+        phase: activePhase,
+        extractedData: updatedExtractedData,
+        estimate: updatedEstimate,
+        messageCount: history.length + 1,
+        lastUserMessage: isFirstMessage ? '' : message,
+      }).catch((error) => console.error('[guided-chat] 상담 저장 실패:', error))
+    }
 
     // 시스템 프롬프트 생성
     const systemPrompt = buildSystemPrompt(activePhase, updatedExtractedData, updatedEstimate)

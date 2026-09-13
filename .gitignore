@@ -25,3 +25,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 서비스 계정 키 (절대 커밋 금지 — 다른 계정 키가 섞이는 것도 방지)
+*serviceAccount*.json
+*service-account*.json
+*-firebase-adminsdk-*.json
+gha-creds-*.json
+
+# Local cloud credentials and deployment diagnostics
+/.gcloud-nomudotcom/
+firebase-debug*.log
+/.firebase/
+/.playwright-mcp/

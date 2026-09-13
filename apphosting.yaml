@@ -1,0 +1,31 @@
+# Firebase App Hosting 설정 (프로젝트: nomudotcom-795d0)
+# 운영 Google 계정: sws12q@gmail.com / 별도 백엔드 서버 없음
+# Next.js SSR / API 라우트를 그대로 구동합니다.
+runConfig:
+  cpu: 1
+  memoryMiB: 512
+  minInstances: 0
+  maxInstances: 2
+  concurrency: 80
+
+env:
+  # 사이트 정규 주소 — sitemap.xml, robots.txt, canonical, JSON-LD 기준값.
+  # 커스텀 도메인을 연결하면 이 값을 그 도메인으로 바꾸세요.
+  - variable: NEXT_PUBLIC_SITE_URL
+    value: https://nomudotcom-795d0.web.app
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # Firestore 접근용 프로젝트 ID (Admin SDK 는 ADC 로 인증하므로 키 파일이 필요 없습니다)
+  - variable: FIREBASE_PROJECT_ID
+    value: nomudotcom-795d0
+    availability:
+      - RUNTIME
+
+  # AI 견적 상담용 Gemini 키 — Secret Manager 에 저장한 값을 참조합니다.
+  #   npm run firebase:secret
+  - variable: GEMINI_API_KEY
+    secret: GEMINI_API_KEY
+    availability:
+      - RUNTIME

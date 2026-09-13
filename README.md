@@ -1,30 +1,44 @@
-# Recreate Figma UI
+# 노무닷컴 (nomudotcom)
 
-*Automatically synced with your [v0.dev](https://v0.dev) deployments*
+노무 분야에 특화된 소프트웨어 개발사 **노무닷컴**의 회사 웹사이트입니다.
+인사관리 플랫폼, 근태·급여 시스템, 전자근로계약, 취업규칙 관리, 노동법 AI 솔루션을 소개하고,
+AI 견적 상담과 문의를 받습니다.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/turtleschool/v0-recreate-figma-ui)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.dev-black?style=for-the-badge)](https://v0.dev/chat/projects/WtXH87gxCo4)
+- 운영사: (주)청사에이아이
+- 관련 서비스: [노무톡 — AI 노동법 자동상담](https://nomutalk.web.app)
 
-## Overview
+## 기술 스택
 
-This repository will stay in sync with your deployed chats on [v0.dev](https://v0.dev).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.dev](https://v0.dev).
+- Next.js 14 (App Router) / React 19 / TypeScript
+- Tailwind CSS + shadcn/ui (Radix UI)
+- Framer Motion
+- Google Gemini (`/api/ai/*` — AI 견적 상담)
+- 데이터: Firestore (Admin SDK, 서버 전용) — 문의·견적 상담 저장
+- 배포: Firebase App Hosting (`nomudotcom-795d0`) — `docs/DEPLOY.md` 참고
 
-## Deployment
+## 개발
 
-Your project is live at:
+```bash
+cp .env.example .env.local   # GEMINI_API_KEY 등 입력
+npm install
+npm run dev
+```
 
-**[https://vercel.com/turtleschool/v0-recreate-figma-ui](https://vercel.com/turtleschool/v0-recreate-figma-ui)**
+`/estimate` 의 AI 견적 상담은 `GEMINI_API_KEY` 가 있어야 동작합니다.
 
-## Build your app
+## 배포
 
-Continue building your app on:
+Firebase App Hosting (프로젝트 `nomudotcom-795d0`). `main` 브랜치 푸시 시 자동 배포됩니다.
 
-**[https://v0.dev/chat/projects/WtXH87gxCo4](https://v0.dev/chat/projects/WtXH87gxCo4)**
+```bash
+npm run deploy   # 계정·프로젝트 점검 후 배포
+```
 
-## How It Works
+> ⚠️ 이 저장소는 노무닷컴 전용 Google 계정의 프로젝트 `nomudotcom-795d0` 하나만 사용합니다.
+> 다른 프로젝트(노무톡 등)와 섞이지 않도록 `npm run verify:project` 점검이 배포 전에 돌아갑니다.
 
-1. Create and modify your project using [v0.dev](https://v0.dev)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+최초 설정(Firestore 생성, Gemini 키 등록, 백엔드 연결)은
+[`docs/DEPLOY.md`](docs/DEPLOY.md) 를 보세요.
+
+> ⚠️ 정적 export(`output: 'export'`)로 되돌리면 `app/api/*` 와 Server Actions 가
+> 빌드 산출물에서 빠져 AI 견적 상담과 문의 저장이 동시에 동작하지 않습니다.

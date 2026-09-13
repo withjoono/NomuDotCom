@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// 노무닷컴은 Firestore 를 서버(Admin SDK)에서만 사용합니다.
+// Admin SDK 는 이 규칙을 우회하므로, 클라이언트 접근은 전부 막아 둡니다.
+// 브라우저에서 문의/견적 데이터를 읽거나 쓰는 경로를 만들지 마세요.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

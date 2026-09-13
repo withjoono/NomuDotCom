@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import Navigation from '@/components/navigation'
 import { AIEstimateChat } from '@/components/estimate/ai-estimate-chat'
@@ -39,7 +40,7 @@ export default function EstimatePage() {
               AI 견적 상담
             </h1>
             <p className="text-muted-foreground text-sm md:text-base">
-              프로젝트에 대해 이야기해 주세요. AI가 맞춤 견적을 안내해 드립니다.
+              바꾸고 싶은 노무 업무를 알려주세요. AI가 요구사항과 참고 예산을 정리합니다.
             </p>
           </motion.div>
         </div>
@@ -89,8 +90,9 @@ export default function EstimatePage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center text-xs text-muted-foreground">
             <p>
-              AI 견적은 참고용이며, 실제 견적은 상담 후 확정됩니다.
+              선택 기능에 따른 참고 계산입니다. 전체 업무 개발비, 외부 이용료, 유지보수 범위와 납기는 상담 후 확정합니다.
             </p>
+            <Link href="/contact" className="mt-3 inline-block text-blue-600 underline underline-offset-4">담당자에게 개발 범위 상담하기 →</Link>
             <p className="mt-1">
               문의: contact@nomu.com | 070-4448-6960
             </p>

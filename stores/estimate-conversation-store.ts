@@ -61,8 +61,13 @@ export interface EstimateResult {
 }
 
 // 스토어 인터페이스
+function createSessionId(): string {
+  return `sess-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+}
+
 interface EstimateConversationStore {
   // 상태
+  sessionId: string
   phase: ConversationPhase
   messages: Message[]
   extractedData: ExtractedData
@@ -86,6 +91,7 @@ interface EstimateConversationStore {
 
 // 초기 상태
 const initialState = {
+  sessionId: createSessionId(),
   phase: 'greeting' as ConversationPhase,
   messages: [] as Message[],
   extractedData: {
@@ -126,7 +132,7 @@ export const useEstimateConversationStore = create<EstimateConversationStore>()(
 
       setError: (error) => set({ error }),
 
-      reset: () => set(initialState),
+      reset: () => set({ ...initialState, sessionId: createSessionId() }),
 
       addUserMessage: (content) => {
         get().addMessage({ role: 'user', content })
@@ -139,6 +145,7 @@ export const useEstimateConversationStore = create<EstimateConversationStore>()(
     {
       name: 'estimate-conversation',
       partialize: (state) => ({
+        sessionId: state.sessionId,
         phase: state.phase,
         messages: state.messages,
         extractedData: state.extractedData,

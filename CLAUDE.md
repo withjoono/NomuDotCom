@@ -4,90 +4,94 @@
 
 ## 프로젝트 개요
 
-노무닷컴 - Next.js 15, React 19, TypeScript로 구축된 노무 분야 전문 소프트웨어 개발 회사 웹사이트. 기업 인사관리 시스템, 노무관리 플랫폼, 노동법 AI 솔루션 개발 서비스를 소개합니다.
+노무닷컴 — 노무 분야 전문 소프트웨어 개발사 (주)청사에이아이의 회사 웹사이트.
+Next.js 14 App Router, React 19, TypeScript로 구축. 기업 인사관리 시스템, 근태·급여 플랫폼,
+전자근로계약, 취업규칙 관리, 노동법 AI 솔루션 개발 서비스를 소개합니다.
+
+**컨셉 원칙**: 이 사이트는 "노무·노동법 도메인 전문 개발사"로 읽혀야 합니다.
+일반 SI/외주 개발사처럼 보이는 범용 문구를 늘리지 말고, 모든 서비스 설명은
+노무 업무(인사·근태·급여·4대보험·근로계약·취업규칙·노동법)에 붙여서 씁니다.
 
 ## 개발 명령어
 
 ```bash
-# 개발 서버 실행
-npm run dev
-
-# 프로덕션 빌드
-npm run build
-
-# 프로덕션 서버 실행
-npm run start
-
-# 린트 실행
+npm run dev     # 개발 서버
+npm run build   # 프로덕션 빌드
+npm run start   # 프로덕션 서버 (PORT 환경변수 사용)
 npm run lint
 ```
 
 ## 아키텍처
 
 ### 기술 스택
-- **Next.js 15** App Router (React 19)
-- **TypeScript** strict 모드
+- **Next.js 14** App Router (React 19)
+- **TypeScript** (현재 `next.config.mjs` 에서 빌드 시 타입 오류 무시 설정)
 - **Tailwind CSS** CSS 변수 기반 테마
 - **Framer Motion** 애니메이션
 - **shadcn/ui** 컴포넌트 (Radix UI 기반)
+- **@google/genai** (Gemini) — AI 견적 상담
+- **firebase-admin** — 서버 전용 Firestore 접근 (문의·견적 저장)
 
 ### 디렉토리 구조
 ```
-app/                    # Next.js App Router 페이지
-  actions/              # Server Actions (예: contact-actions.ts)
-  [page-name]/page.tsx  # 라우트 페이지
-  layout.tsx            # 루트 레이아웃 (ThemeProvider 포함)
-  globals.css           # 전역 스타일 및 CSS 변수
+app/
+  layout.tsx            # 루트 레이아웃 (metadata, JSON-LD, ThemeProvider)
+  sitemap.ts robots.ts  # SEO 자동 생성
+  page.tsx              # 홈
+  [route]/page.tsx      # 각 페이지 (서버 컴포넌트는 metadata 직접 export)
+  [route]/layout.tsx    # 클라이언트 페이지(contact/case-studies/estimate)의 metadata
+  api/ai/*              # Gemini 기반 견적 상담 API (Node 런타임 필요)
+  actions/              # Server Actions
 
 components/
-  ui/                   # shadcn/ui 컴포넌트 (40개 이상)
-  navigation.tsx        # 메인 네비게이션 (모바일 메뉴 포함)
-  estimate-form.tsx     # 다단계 견적 계산기
-  theme-provider.tsx    # 다크/라이트 테마 래퍼
+  navigation.tsx        # 공용 네비게이션 — 모든 페이지가 이걸 씁니다 (인라인 복제 금지)
+  estimate/             # AI 견적 위저드/챗
+  ui/                   # shadcn/ui
 
 lib/
-  utils.ts              # cn() 클래스 병합 유틸리티
-  storage.ts            # 견적 히스토리용 localStorage 헬퍼
-
-types/
-  estimate.ts           # 견적 관련 TypeScript 인터페이스
-
-hooks/
-  use-mobile.tsx        # 모바일 감지 훅
-  use-toast.ts          # 토스트 알림 훅
+  site.ts               # SITE_URL, 회사 정보, sitemap 라우트 목록 (단일 출처)
+  leads.ts              # 문의/견적 Firestore 저장 (server-only)
+  firebase/admin.ts     # Admin SDK 초기화 (ADC 사용, 키 파일 불필요)
+  ai/ estimate/ firebase/
 ```
 
-### 주요 패턴
+### 주의사항
 
-**경로 별칭**: `@/` 접두사 사용 (tsconfig.json에 설정됨)
-```typescript
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
-```
+- **네비게이션은 `components/navigation.tsx` 하나만 사용합니다.** 예전에 홈에 인라인 복제본이
+  있어 링크와 라벨이 어긋났습니다. 메뉴를 바꿀 때는 `NAV_ITEMS` 만 수정하세요.
+- **회사 정보·도메인은 `lib/site.ts` 에서 가져옵니다.** 주소·전화·사업자번호를 페이지에
+  하드코딩하지 마세요.
+- **`output: 'export'` 를 다시 켜지 마세요.** `app/api/*` 와 Server Actions 가 빌드
+  산출물에서 빠져 AI 견적 상담이 404 가 됩니다.
+- 로고는 `public/nomu-logo.svg`, 파비콘은 `app/icon.png` 입니다. 다른 회사(거북에듀텍) 로고를
+  재사용하지 마세요.
+- 신규 페이지를 만들면 `lib/site.ts` 의 `ROUTES` 에 추가해야 sitemap 에 들어갑니다.
+- **Firestore 는 서버에서만 씁니다.** `lib/leads.ts` / `lib/firebase/admin.ts` 는 `server-only`
+  로 표시되어 있고, `firestore.rules` 는 클라이언트 접근을 전부 막습니다. 브라우저에서
+  Firestore 를 직접 읽고 쓰는 코드를 추가하지 마세요.
+- **문의 폼이 실패하면 성공했다고 표시하지 않습니다.** 저장 실패 시 전화·이메일 안내를
+  띄우도록 되어 있습니다. 이 동작을 "성공 시뮬레이션"으로 되돌리지 마세요.
 
-**클라이언트 컴포넌트**: 훅/애니메이션 사용 시 `"use client"` 지시문 필요
+### 스타일
 
-**Server Actions**: `app/actions/`에 `"use server"` 지시문으로 백엔드 로직 작성
+Tailwind 클래스를 `cn()` 유틸리티로 결합. 다크 배경(`bg-[#000000]`) + 글래스 카드
+(`bg-white/5 border border-white/10`) + 그라데이션 글로우가 기본 톤입니다.
 
-**스타일링**: Tailwind 클래스를 `cn()` 유틸리티로 결합; 테마는 CSS 변수 사용 (`hsl(var(--primary))`)
+## 배포
 
-### UI 컴포넌트 시스템
+### ⚠️ 계정 격리 (최우선 규칙)
 
-shadcn/ui와 Radix 프리미티브 사용. `components/ui/`의 컴포넌트는 shadcn 패턴을 따름. 새 컴포넌트 추가:
-```bash
-npx shadcn@latest add [컴포넌트명]
-```
+이 저장소는 **노무닷컴 전용 Google 계정의 프로젝트 `nomudotcom-795d0` 하나만** 사용합니다.
+노무톡(`nomutalk-889bd`) 등 다른 프로젝트와 계정이 다르며 섞이면 안 됩니다.
 
-### 페이지 구조
+- 설정 파일·환경변수·문서에 다른 프로젝트 ID 나 `appspot.com` 주소를 넣지 마세요.
+- `lib/firebase/admin.ts` 는 프로젝트가 다르면 초기화를 거부합니다. 이 가드를 완화하지 마세요.
+- `GOOGLE_CLOUD_PROJECT` / `GCLOUD_PROJECT` 로 프로젝트를 결정하지 않습니다 (의도적).
+- 배포는 반드시 `npm run deploy` 를 사용합니다 (`scripts/verify-project.mjs` 점검 포함).
+- 노무톡은 **외부 링크(`https://nomutalk.web.app`)로만** 연결합니다. 데이터·자격증명·API 를
+  공유하지 않습니다.
 
-각 페이지는 일관된 패턴을 따름:
-- 상단 Navigation 컴포넌트
-- Framer Motion 애니메이션 섹션
-- 그라데이션 배경 효과
-- 회사 정보가 포함된 Footer
+프로젝트 `nomudotcom-795d0` (프로젝트 번호 97902798386).
+설정은 `apphosting.yaml`, 비밀값은 Secret Manager. `docs/DEPLOY.md` 참고.
 
-주요 페이지: 홈(`/`), 서비스, 문의, 견적, 기술 스택, 정책자금, 작업 방식, 우리의 강점
-
-## v0.dev 연동
-
-이 저장소는 v0.dev 배포와 동기화됨. 변경사항은 Vercel에 자동 배포. 프로젝트 편집: https://v0.dev/chat/projects/WtXH87gxCo4
+저장되는 데이터: `inquiries`(문의 폼), `estimateLeads`(AI 견적 상담 진행 상황).

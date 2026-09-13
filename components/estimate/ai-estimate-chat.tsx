@@ -125,6 +125,7 @@ export function AIEstimateChat() {
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
   const {
+    sessionId,
     phase,
     messages,
     extractedData,
@@ -189,6 +190,7 @@ export function AIEstimateChat() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          sessionId,
           message: trimmedInput,
           phase,
           history: messages.map((m) => ({ role: m.role, content: m.content })),

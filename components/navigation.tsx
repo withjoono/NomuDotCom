@@ -1,267 +1,216 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { motion } from "framer-motion"
-import { ArrowRight, Menu, X, ChevronDown } from "lucide-react"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { usePathname } from "next/navigation"
+import { ArrowRight, ChevronDown, Menu, X, ExternalLink } from "lucide-react"
+
+type NavChild = { label: string; href: string; external?: boolean }
+type NavItem = { label: string; href?: string; external?: boolean; children?: NavChild[] }
+
+export const NAV_ITEMS: NavItem[] = [
+  { label: "홈", href: "/" },
+  { label: "개발 가능 영역", href: "/case-studies" },
+  {
+    label: "서비스",
+    children: [
+      { label: "노무 AI 솔루션", href: "/ai-services" },
+      { label: "소프트웨어 개발", href: "/software-services" },
+      { label: "비용·계약 안내", href: "/services-page" },
+    ],
+  },
+  {
+    label: "회사 소개",
+    children: [
+      { label: "작업 방식", href: "/how-we-work-page" },
+      { label: "회사·협업 방식", href: "/our-advantages" },
+      { label: "AI 기술 스택", href: "/tech-stack" },
+      { label: "소프트웨어 기술 스택", href: "/software-tech-stack" },
+    ],
+  },
+  { label: "노무톡", href: "https://nomutalk.web.app", external: true },
+]
 
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [servicesOpen, setServicesOpen] = useState(false)
-  const [techStackOpen, setTechStackOpen] = useState(false)
-  const [consultingOpen, setConsultingOpen] = useState(false)
+  const [openGroup, setOpenGroup] = useState<string | null>(null)
+  const pathname = usePathname()
+
+  const isActive = (href?: string) => (href === "/" ? pathname === "/" : !!href && pathname.startsWith(href))
 
   return (
     <>
-      {/* Navigation */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#000011]/30 backdrop-blur-md">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div>
-              <img
-                src="/nomu-logo.png"
-                alt="노무닷컴 로고"
-                className="w-12 h-12 object-contain"
-              />
-            </div>
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#000011]/60 backdrop-blur-md border-b border-white/5">
+        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 shrink-0">
+            <img src="/nomu-logo.svg" alt="노무닷컴 로고" className="w-9 h-9" width={36} height={36} />
             <span className="text-xl font-bold text-white">노무닷컴</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6">
-            <Link href="/" className="text-sm hover:text-blue-400 transition-colors">
-              Home
-            </Link>
-            <Link href="/how-we-work-page" className="text-sm hover:text-blue-400 transition-colors">
-              How We Work
-            </Link>
-            <Link href="/our-advantages" className="text-sm hover:text-blue-400 transition-colors">
-              Our Advantages
-            </Link>
-
-            {/* Services Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger className="text-sm hover:text-blue-400 transition-colors flex items-center gap-1 focus:outline-none">
-                Services <ChevronDown className="h-4 w-4" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-[#0a0a1a] border border-white/10">
-                <DropdownMenuItem className="focus:bg-white/10">
-                  <Link href="/software-services" className="w-full text-sm hover:text-blue-400 transition-colors">
-                    Software Services
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem className="focus:bg-white/10">
-                  <Link href="/ai-services" className="w-full text-sm hover:text-blue-400 transition-colors">
-                    AI Services
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem className="focus:bg-white/10">
-                  <Link href="/case-studies" className="w-full text-sm hover:text-blue-400 transition-colors">
-                    구축 사례
-                  </Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            {/* Tech Stack Dropdown */}
-            <div className="relative group">
-              <button className="text-sm hover:text-blue-400 transition-colors flex items-center gap-1">
-                Tech Stack <ChevronDown className="h-4 w-4" />
-              </button>
-              <div className="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-[#0a0a1a] border border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                <div className="py-1">
-                  <Link
-                    href="/software-tech-stack"
-                    className="block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400"
+          {/* 데스크톱 메뉴 */}
+          <nav className="hidden lg:flex items-center gap-7">
+            {NAV_ITEMS.map((item) =>
+              item.children ? (
+                <div key={item.label} className="relative group">
+                  <button
+                    className="text-sm text-gray-200 hover:text-blue-400 transition-colors flex items-center gap-1 py-2"
+                    aria-haspopup="true"
                   >
-                    Software Tech Stack
-                  </Link>
-                  <Link href="/tech-stack" className="block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400">
-                    AI Tech Stack
-                  </Link>
+                    {item.label} <ChevronDown className="h-4 w-4" />
+                  </button>
+                  <div className="absolute left-0 top-full w-56 rounded-md shadow-lg bg-[#0a0a1a] border border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+                    <div className="py-1">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          className={`block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400 ${
+                            isActive(child.href) ? "text-blue-400" : "text-gray-200"
+                          }`}
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-
-            <Link href="/services-page" className="text-sm hover:text-blue-400 transition-colors">
-              Pricing
-            </Link>
-
-            {/* Consulting Dropdown */}
-            <div className="relative group">
-              <button className="text-sm hover:text-blue-400 transition-colors flex items-center gap-1">
-                Consulting <ChevronDown className="h-4 w-4" />
-              </button>
-              <div className="absolute left-0 mt-2 w-48 rounded-md shadow-lg bg-[#0a0a1a] border border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-                <div className="py-1">
-                  <Link href="https://nomutalk.web.app" className="block px-4 py-2 text-sm hover:bg-white/10 hover:text-blue-400">
-                    노무톡
-                  </Link>
-                </div>
-              </div>
-            </div>
+              ) : item.external ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-gray-200 hover:text-blue-400 transition-colors flex items-center gap-1"
+                >
+                  {item.label} <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              ) : (
+                <Link
+                  key={item.label}
+                  href={item.href!}
+                  className={`text-sm transition-colors hover:text-blue-400 ${
+                    isActive(item.href) ? "text-blue-400" : "text-gray-200"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
 
-          <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 py-2 transition-all duration-300 transform hover:scale-105 hidden md:flex">
-            <Link href="/contact" className="text-white flex items-center gap-2">
-              Contact Us
+          <div className="hidden lg:flex items-center gap-3">
+            <Link
+              href="/estimate"
+              className="text-sm text-white border border-white/20 hover:border-white/50 rounded-full px-5 py-2 transition-all duration-300"
+            >
+              AI 견적
+            </Link>
+            <Link
+              href="/contact"
+              className="text-sm bg-blue-600 hover:bg-blue-700 text-white rounded-full px-5 py-2 transition-all duration-300 flex items-center gap-2"
+            >
+              문의하기
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </Button>
+          </div>
 
-          {/* Mobile Menu Button */}
+          {/* 모바일 메뉴 버튼 */}
           <button
-            className="md:hidden text-white p-2 focus:outline-none"
+            className="lg:hidden text-white p-2 focus:outline-none"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="메뉴 열기"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </header>
 
-      {/* Mobile Menu */}
+      {/* 모바일 메뉴 */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-50 bg-black bg-opacity-90 backdrop-blur-sm">
-          <div className="flex flex-col h-full p-6">
-            <div className="flex justify-end mb-8">
-              <button className="text-white p-2 focus:outline-none" onClick={() => setMobileMenuOpen(false)}>
+        <div className="lg:hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-sm overflow-y-auto">
+          <div className="flex flex-col min-h-full p-6">
+            <div className="flex items-center justify-between mb-10">
+              <Link href="/" className="flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
+                <img src="/nomu-logo.svg" alt="노무닷컴 로고" className="w-9 h-9" width={36} height={36} />
+                <span className="text-lg font-bold text-white">노무닷컴</span>
+              </Link>
+              <button
+                className="text-white p-2 focus:outline-none"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="메뉴 닫기"
+              >
                 <X size={24} />
               </button>
             </div>
 
-            <nav className="flex flex-col items-center gap-6 mt-10">
-              <Link
-                href="/"
-                className="text-lg text-blue-400 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Home
-              </Link>
-              <Link
-                href="/how-we-work-page"
-                className="text-lg hover:text-blue-400 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                How We Work
-              </Link>
-              <Link
-                href="/our-advantages"
-                className="text-lg hover:text-blue-400 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Our Advantages
-              </Link>
-
-              {/* Mobile Services Menu */}
-              <div className="w-full flex flex-col items-center">
-                <button
-                  className="text-lg hover:text-blue-400 transition-colors flex items-center gap-2"
-                  onClick={() => setServicesOpen(!servicesOpen)}
-                >
-                  Services{" "}
-                  <ChevronDown className={`h-5 w-5 transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
-                </button>
-
-                {servicesOpen && (
-                  <div className="mt-4 flex flex-col items-center gap-4 pl-4">
-                    <Link
-                      href="/software-services"
-                      className="text-lg hover:text-blue-400 transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
+            <nav className="flex flex-col gap-5">
+              {NAV_ITEMS.map((item) =>
+                item.children ? (
+                  <div key={item.label} className="flex flex-col">
+                    <button
+                      className="text-lg text-white hover:text-blue-400 transition-colors flex items-center justify-between"
+                      onClick={() => setOpenGroup(openGroup === item.label ? null : item.label)}
                     >
-                      Software Services
-                    </Link>
-                    <Link
-                      href="/ai-services"
-                      className="text-lg hover:text-blue-400 transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      AI Services
-                    </Link>
-                    <Link
-                      href="/case-studies"
-                      className="text-lg hover:text-blue-400 transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      구축 사례
-                    </Link>
+                      {item.label}
+                      <ChevronDown
+                        className={`h-5 w-5 transition-transform ${openGroup === item.label ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    {openGroup === item.label && (
+                      <div className="mt-3 flex flex-col gap-3 pl-4 border-l border-white/10">
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            className="text-base text-gray-300 hover:text-blue-400 transition-colors"
+                            onClick={() => setMobileMenuOpen(false)}
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-
-              {/* Mobile Tech Stack Menu */}
-              <div className="w-full flex flex-col items-center">
-                <button
-                  className="text-lg hover:text-blue-400 transition-colors flex items-center gap-2"
-                  onClick={() => setTechStackOpen(!techStackOpen)}
-                >
-                  Tech Stack{" "}
-                  <ChevronDown className={`h-5 w-5 transition-transform ${techStackOpen ? "rotate-180" : ""}`} />
-                </button>
-
-                {techStackOpen && (
-                  <div className="mt-4 flex flex-col items-center gap-4 pl-4">
-                    <Link
-                      href="/software-tech-stack"
-                      className="text-lg hover:text-blue-400 transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      Software Tech Stack
-                    </Link>
-                    <Link
-                      href="/tech-stack"
-                      className="text-lg hover:text-blue-400 transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      AI Tech Stack
-                    </Link>
-                  </div>
-                )}
-              </div>
-
-              <Link
-                href="/services-page"
-                className="text-lg hover:text-blue-400 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Pricing
-              </Link>
-
-              {/* Mobile Consulting Menu */}
-              <div className="w-full flex flex-col items-center">
-                <button
-                  className="text-lg hover:text-blue-400 transition-colors flex items-center gap-2"
-                  onClick={() => setConsultingOpen(!consultingOpen)}
-                >
-                  Consulting{" "}
-                  <ChevronDown className={`h-5 w-5 transition-transform ${consultingOpen ? "rotate-180" : ""}`} />
-                </button>
-
-                {consultingOpen && (
-                  <div className="mt-4 flex flex-col items-center gap-4 pl-4">
-                    <Link
-                      href="https://nomutalk.web.app"
-                      className="text-lg hover:text-blue-400 transition-colors"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      노무톡
-                    </Link>
-                  </div>
-                )}
-              </div>
-
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 py-2 mt-6 w-full transition-all duration-300">
-                <Link
-                  href="/contact"
-                  className="text-white flex items-center justify-center gap-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Contact Us
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </Button>
+                ) : item.external ? (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-lg text-white hover:text-blue-400 transition-colors flex items-center gap-2"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label} <ExternalLink className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <Link
+                    key={item.label}
+                    href={item.href!}
+                    className="text-lg text-white hover:text-blue-400 transition-colors"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ),
+              )}
             </nav>
+
+            <div className="mt-10 flex flex-col gap-3">
+              <Link
+                href="/estimate"
+                className="text-center border border-white/20 text-white rounded-full px-6 py-3 transition-all duration-300"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                AI 견적 상담
+              </Link>
+              <Link
+                href="/contact"
+                className="text-center bg-blue-600 hover:bg-blue-700 text-white rounded-full px-6 py-3 transition-all duration-300"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                문의하기
+              </Link>
+            </div>
           </div>
         </div>
       )}
