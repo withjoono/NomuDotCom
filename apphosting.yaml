@@ -12,7 +12,7 @@ env:
   # 사이트 정규 주소 — sitemap.xml, robots.txt, canonical, JSON-LD 기준값.
   # 커스텀 도메인을 연결하면 이 값을 그 도메인으로 바꾸세요.
   - variable: NEXT_PUBLIC_SITE_URL
-    value: https://nomudotcom-795d0.web.app
+    value: https://nomudotcom--nomudotcom-795d0.asia-east1.hosted.app
     availability:
       - BUILD
       - RUNTIME
@@ -27,5 +27,10 @@ env:
   #   npm run firebase:secret
   - variable: GEMINI_API_KEY
     secret: GEMINI_API_KEY
+    availability:
+      - RUNTIME
+
+  - variable: GEMINI_MODEL
+    value: gemini-3.1-flash-lite
     availability:
       - RUNTIME

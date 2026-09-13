@@ -1,4 +1,4 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nomudotcom-795d0.web.app"
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nomudotcom--nomudotcom-795d0.asia-east1.hosted.app"
 
 export const COMPANY = {
   brand: "노무닷컴",

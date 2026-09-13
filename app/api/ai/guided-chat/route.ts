@@ -13,7 +13,7 @@ const apiKey = process.env.GEMINI_API_KEY
 const genAI = apiKey ? new GoogleGenAI({ apiKey }) : null
 
 // 모델 설정
-const MODEL_NAME = 'gemini-2.0-flash-exp'
+import { MODEL_NAME } from '@/lib/ai/model'
 
 interface RequestBody {
   message: string

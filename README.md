@@ -28,7 +28,8 @@ npm run dev
 
 ## 배포
 
-Firebase App Hosting (프로젝트 `nomudotcom-795d0`). `main` 브랜치 푸시 시 자동 배포됩니다.
+Firebase App Hosting (프로젝트 `nomudotcom-795d0`, 리소스 `nomudotcom`, 리전 `asia-east1`).
+GitHub 푸시와 배포는 별도입니다. CLI 소스 배포를 사용합니다.
 
 ```bash
 npm run deploy   # 계정·프로젝트 점검 후 배포

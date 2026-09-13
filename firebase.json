@@ -1,4 +1,13 @@
 {
+  "hosting": {
+    "site": "nomudotcom-795d0",
+    "redirects": [{ "source": "/:path*", "destination": "https://nomudotcom--nomudotcom-795d0.asia-east1.hosted.app/:path", "type": 301 }]
+  },
+  "apphosting": {
+    "backendId": "nomudotcom",
+    "rootDir": ".",
+    "ignore": ["node_modules", ".git", ".next", "out", ".env*", ".firebase", ".gcloud-nomudotcom", ".playwright-mcp", "docs", "**/*serviceAccount*.json", "**/*service-account*.json", "**/*-firebase-adminsdk-*.json", "gha-creds-*.json"]
+  },
   "firestore": {
     "rules": "firestore.rules"
   }
