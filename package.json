@@ -9,8 +9,9 @@
     "start": "next start -p ${PORT:-8080}",
     "lint": "eslint .",
     "verify:project": "node scripts/verify-project.mjs",
-    "deploy": "npm run verify:project && firebase deploy --only apphosting --account sws12q@gmail.com --project nomudotcom-795d0",
-    "deploy:rules": "npm run verify:project && firebase deploy --only firestore:rules --account sws12q@gmail.com --project nomudotcom-795d0"
+    "verify:cloud": "node scripts/verify-cloud-project.mjs",
+    "deploy": "npm run verify:project && npm run verify:cloud && firebase deploy --only apphosting --account sws12q@gmail.com --project nomudotcom-795d0",
+    "deploy:rules": "npm run verify:project && npm run verify:cloud && firebase deploy --only firestore:rules --account sws12q@gmail.com --project nomudotcom-795d0"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "latest",

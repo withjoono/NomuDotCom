@@ -5,6 +5,8 @@ const account = 'sws12q@gmail.com'
 const errors = []
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8')
 try {
+  const lock = JSON.parse(read('cloud-project.lock.json'))
+  if (lock.account !== account || lock.projectId !== project || lock.projectNumber !== '97902798386' || lock.projectName !== 'NomuDotCom' || lock.backendId !== 'nomudotcom' || lock.region !== 'asia-east1') errors.push('Cloud project identity lock mismatch')
   if (JSON.parse(read('.firebaserc')).projects?.default !== project) errors.push('Firebase default project mismatch')
   const config = JSON.parse(read('firebase.json'))
   if (config.apphosting?.backendId !== 'nomudotcom') errors.push('App Hosting backend mismatch')
@@ -14,6 +16,7 @@ try {
   const scripts = JSON.parse(read('package.json')).scripts
   for (const name of ['deploy', 'deploy:rules']) {
     if (!scripts[name]?.includes('--account ' + account + ' --project ' + project)) errors.push(name + ': explicit account/project required')
+    if (!scripts[name]?.startsWith('npm run verify:project && npm run verify:cloud && ')) errors.push(name + ': local and cloud verification required before deployment')
   }
   for (const file of ['app.yaml.example', '.gcloudignore', 'public/geobuk-logo.png']) {
     if (existsSync(new URL('../' + file, import.meta.url))) errors.push('Obsolete file remains: ' + file)

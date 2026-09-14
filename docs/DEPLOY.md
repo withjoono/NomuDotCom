@@ -1,6 +1,7 @@
 # 노무닷컴 배포
 
 - Google 계정: `sws12q@gmail.com`
+- 프로젝트 이름: `NomuDotCom`
 - 프로젝트: `nomudotcom-795d0` (97902798386)
 - App Hosting 리소스: `nomudotcom`, `asia-east1` (대만)
 - 공개 주소: https://nomudotcom--nomudotcom-795d0.asia-east1.hosted.app
@@ -10,6 +11,12 @@
 ## 계정 분리
 
 전역 기본 계정과 프로젝트를 바꾸지 않습니다. 모든 명령에 위 계정과 프로젝트를 명시합니다.
+
+`cloud-project.lock.json`에 계정·프로젝트 이름·ID·번호·호스팅 리전을 영구 저장합니다.
+배포 명령은 `verify:project` 후 `verify:cloud`를 실행하며, 전용 계정으로 읽은 실제
+프로젝트 이름·ID·번호·활성 상태가 다르거나 접근이 실패하면 배포를 중단합니다.
+`gcloud` CLI와 전용 계정 로그인이 필요합니다. 실패 시 다른 앱의 계정으로 대체하지 않습니다.
+이 검증은 Gemini API 키의 발급 프로젝트를 검사하지 않습니다.
 
 ```powershell
 gcloud projects describe nomudotcom-795d0 --account=sws12q@gmail.com --project=nomudotcom-795d0
