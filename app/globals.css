@@ -74,3 +74,119 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* 블로그 본문 — 마크다운에서 생성된 HTML 스타일 */
+.blog-prose {
+  color: #d1d5db;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+.blog-prose > * + * {
+  margin-top: 1.25em;
+}
+.blog-prose h2 {
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 2.75em;
+  margin-bottom: 0.8em;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.blog-prose h3 {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 2.2em;
+  margin-bottom: 0.6em;
+}
+.blog-prose p {
+  margin-top: 1.25em;
+}
+.blog-prose strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+.blog-prose a {
+  color: #60a5fa;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.blog-prose a:hover {
+  color: #93c5fd;
+}
+.blog-prose ul,
+.blog-prose ol {
+  padding-left: 1.35rem;
+  margin-top: 1.25em;
+}
+.blog-prose ul {
+  list-style: disc;
+}
+.blog-prose ol {
+  list-style: decimal;
+}
+.blog-prose li {
+  margin-top: 0.5em;
+  padding-left: 0.25rem;
+}
+.blog-prose li::marker {
+  color: #6b7280;
+}
+.blog-prose blockquote {
+  border-left: 3px solid rgba(96, 165, 250, 0.5);
+  padding: 0.25rem 0 0.25rem 1.15rem;
+  color: #9ca3af;
+  font-style: normal;
+}
+.blog-prose code {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0.25rem;
+  padding: 0.15em 0.4em;
+  font-size: 0.9em;
+  color: #e5e7eb;
+}
+.blog-prose pre {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.6rem;
+  padding: 1.1rem;
+  overflow-x: auto;
+}
+.blog-prose pre code {
+  background: none;
+  padding: 0;
+}
+.blog-prose hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 2.75em 0;
+}
+.blog-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+.blog-prose th {
+  text-align: left;
+  color: #9ca3af;
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  padding: 0 0.9rem 0.65rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  white-space: nowrap;
+}
+.blog-prose td {
+  padding: 0.75rem 0.9rem 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  vertical-align: top;
+}
+.blog-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+}

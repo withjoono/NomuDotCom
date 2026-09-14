@@ -51,8 +51,13 @@ components/
 lib/
   site.ts               # SITE_URL, 회사 정보, sitemap 라우트 목록 (단일 출처)
   leads.ts              # 문의/견적 Firestore 저장 (server-only)
+  blog.ts               # content/blog/*.md 파싱 (gray-matter + remark)
+  tco.ts                # TCO 비교 계산 로직과 기본 가정값
   firebase/admin.ts     # Admin SDK 초기화 (ADC 사용, 키 파일 불필요)
   ai/ estimate/ firebase/
+
+content/blog/*.md       # 블로그 글. frontmatter: title/description/category/
+                        # publishedAt/updatedAt/asOf/keywords
 ```
 
 ### 주의사항
@@ -71,6 +76,13 @@ lib/
   Firestore 를 직접 읽고 쓰는 코드를 추가하지 마세요.
 - **문의 폼이 실패하면 성공했다고 표시하지 않습니다.** 저장 실패 시 전화·이메일 안내를
   띄우도록 되어 있습니다. 이 동작을 "성공 시뮬레이션"으로 되돌리지 마세요.
+- **블로그 글은 `content/blog/` 에 마크다운으로 추가합니다.** 파일명이 곧 slug 이고, 목록과
+  sitemap 에 자동 반영됩니다. 법령·요율을 다루는 글은 frontmatter 에 `asOf` 를 넣어 기준
+  시점 안내 배너가 뜨게 하세요.
+- **TCO 계산기의 숫자는 전부 "가정"입니다.** `lib/tco.ts` 의 기본값은 실제 견적이 아니며,
+  화면에서 사용자가 수정할 수 있어야 합니다. 확정 금액처럼 보이게 바꾸지 마세요.
+- **`/services-page` 는 `/pricing` 으로 영구 리다이렉트됩니다.** 예전 v0 경로이므로 새 링크는
+  `/pricing` 을 쓰세요.
 
 ### 스타일
 

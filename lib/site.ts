@@ -1,4 +1,4 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nomudotcom--nomudotcom-795d0.asia-east1.hosted.app"
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nomudotcom-795d0.web.app"
 
 export const COMPANY = {
   brand: "노무닷컴",
@@ -21,7 +21,13 @@ export const ROUTES = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" as const },
   { path: "/case-studies", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/ai-services", priority: 0.9, changeFrequency: "monthly" as const },
-  { path: "/services-page", priority: 0.8, changeFrequency: "monthly" as const },
+  { path: "/attendance-tech", priority: 0.9, changeFrequency: "monthly" as const },
+  { path: "/compliance", priority: 0.9, changeFrequency: "monthly" as const },
+  { path: "/integrations", priority: 0.8, changeFrequency: "monthly" as const },
+  { path: "/policy-fund", priority: 0.8, changeFrequency: "monthly" as const },
+  { path: "/pricing/tco", priority: 0.9, changeFrequency: "monthly" as const },
+  { path: "/blog", priority: 0.8, changeFrequency: "weekly" as const },
+  { path: "/pricing", priority: 0.85, changeFrequency: "monthly" as const },
   { path: "/software-services", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/how-we-work-page", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/our-advantages", priority: 0.7, changeFrequency: "monthly" as const },

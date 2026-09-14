@@ -10,24 +10,35 @@ type NavItem = { label: string; href?: string; external?: boolean; children?: Na
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "홈", href: "/" },
-  { label: "개발 가능 영역", href: "/case-studies" },
+  { label: "구축 사례", href: "/case-studies" },
+  {
+    label: "솔루션",
+    children: [
+      { label: "근태 인증 기술", href: "/attendance-tech" },
+      { label: "노동법 컴플라이언스", href: "/compliance" },
+      { label: "ERP·레거시 연동", href: "/integrations" },
+    ],
+  },
   {
     label: "서비스",
     children: [
       { label: "노무 AI 솔루션", href: "/ai-services" },
       { label: "소프트웨어 개발", href: "/software-services" },
-      { label: "비용·계약 안내", href: "/services-page" },
+      { label: "가격 안내", href: "/pricing" },
+      { label: "TCO 계산기", href: "/pricing/tco" },
+      { label: "정부 지원사업 활용", href: "/policy-fund" },
     ],
   },
   {
     label: "회사 소개",
     children: [
       { label: "작업 방식", href: "/how-we-work-page" },
-      { label: "회사·협업 방식", href: "/our-advantages" },
+      { label: "우리의 강점", href: "/our-advantages" },
       { label: "AI 기술 스택", href: "/tech-stack" },
       { label: "소프트웨어 기술 스택", href: "/software-tech-stack" },
     ],
   },
+  { label: "인사이트", href: "/blog" },
   { label: "노무톡", href: "https://nomutalk.web.app", external: true },
 ]
 
@@ -58,7 +69,7 @@ export default function Navigation() {
                   >
                     {item.label} <ChevronDown className="h-4 w-4" />
                   </button>
-                  <div className="absolute left-0 top-full w-56 rounded-md shadow-lg bg-[#0a0a1a] border border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+                  <div className="absolute left-0 top-full w-56 rounded-md shadow-lg bg-[#0a0a1a] border border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                     <div className="py-1">
                       {item.children.map((child) => (
                         <Link
