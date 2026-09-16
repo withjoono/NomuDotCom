@@ -86,8 +86,10 @@ content/blog/*.md       # 블로그 글. frontmatter: title/description/category
 
 ### 스타일
 
-Tailwind 클래스를 `cn()` 유틸리티로 결합. 다크 배경(`bg-[#000000]`) + 글래스 카드
-(`bg-white/5 border border-white/10`) + 그라데이션 글로우가 기본 톤입니다.
+마케팅 화면은 `components/marketing.tsx`와 `app/globals.css`의 `studio-*` 디자인 체계를 사용합니다.
+밝은 배경(#f8f9fb), 네이비(#152238), 딥 블루(#2955d9), 얇은 구분선과 넓은 여백을 기본으로 합니다.
+홈 첫 화면과 상담 영역에만 짙은 네이비를 사용합니다. 반복 글로우·부유 애니메이션은 추가하지 않습니다.
+업무 화면 예시는 실제 제품이나 실적처럼 표현하지 않고 가상 데이터임을 표시합니다.
 
 ## 배포
 

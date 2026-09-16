@@ -1,20 +1,19 @@
 import type { Metadata } from "next"
-import { MarketingShell, Hero, Section, Card, Agreement, ContactCTA } from "@/components/marketing"
+import { MarketingShell, Hero, Section, Agreement, ContactCTA } from "@/components/marketing"
 import { COMPANY } from "@/lib/site"
-export const metadata: Metadata = { title: "회사·협업 방식", description: "노무닷컴 운영 회사와 업무 중심의 개발 방식, 담당 역할·검수·운영 책임을 확인하는 절차를 소개합니다.", alternates: { canonical: "/our-advantages" } }
+import { WorkflowPreview } from "@/components/workflow-preview"
+export const metadata: Metadata = { title:"우리의 강점 · 업무를 이해하는 설계", description:"업무 기준과 예외 처리, 검토 이력, 운영 인계까지. 노무닷컴의 소프트웨어 설계 방식과 협업 기준을 소개합니다.", alternates:{canonical:"/our-advantages"} }
 export default function CompanyPage() {
-  return <MarketingShell>
-    <Hero eyebrow="회사·협업 방식" title="업무를 이해하는 것부터 개발을 시작합니다." description="노무닷컴은 기업 인사팀과 노무법인을 위한 소프트웨어 개발 서비스를 제공합니다. 업무의 용어, 규정과 예외 상황을 정리하고 실제 사용자가 확인할 수 있는 형태로 구체화합니다." />
-    <Section title="함께 일할 때 중요하게 생각하는 것"><div className="grid gap-5 md:grid-cols-3">
-      <Card title="업무 기준으로 설계" label="01"><p>기술 이름보다 어떤 자료를 누가 입력하고 검토하는지 먼저 확인합니다. 회사별 규정과 예외는 기능 정의에 반영합니다.</p></Card>
-      <Card title="중간 결과로 확인" label="02"><p>화면안과 동작을 확인하며 기대를 맞춥니다. 결정된 범위와 변경 요청을 구분해 일정과 비용을 협의합니다.</p></Card>
-      <Card title="운영까지 범위 합의" label="03"><p>검수, 데이터 이전, 계정과 문서 인계, 운영 지원을 계약 전에 확인합니다. 고객 담당자와 개발 담당자의 역할도 정합니다.</p></Card>
-    </div></Section>
-    <Section title="운영 회사"><dl className="grid gap-0 rounded-2xl border border-white/10 px-6 md:grid-cols-2">{[
-      ["법인명", COMPANY.legalName], ["대표", COMPANY.ceo], ["사업자등록번호", COMPANY.bizNumber], ["설립일", COMPANY.foundingDate],
-      ["주소", COMPANY.address.locality + " " + COMPANY.address.street], ["문의", COMPANY.phone + " · " + COMPANY.email],
-    ].map(([label, value]) => <div key={label} className="border-b border-white/10 py-5 last:border-0 md:px-3"><dt className="text-sm text-slate-400">{label}</dt><dd className="mt-2 break-words">{value}</dd></div>)}</dl></Section>
-    <Section title="착수 전에 확인할 담당 체계" description="프로젝트 제안 단계에서 담당 역할과 협업 방식을 확인합니다. 아래 항목을 기준으로 책임과 지원 범위를 계약에 반영합니다."><Agreement /></Section>
-    <ContactCTA />
-  </MarketingShell>
+ return <MarketingShell>
+  <Hero eyebrow="OUR APPROACH · 우리의 강점" title="업무를 이해하는 깊이가, 시스템의 차이를 만듭니다." description="인사·노무 업무에는 숫자만으로 설명되지 않는 조건이 있습니다. 규정과 예외, 담당자의 판단을 이해하는 것부터 개발을 시작합니다."/>
+  <section className="studio-wrap studio-section studio-feature-grid"><div><p className="studio-eyebrow">BEYOND THE SCREEN</p><h2>화면 뒤의 업무까지<br/>함께 설계합니다.</h2><p className="studio-body-copy">누가 기록을 입력하고, 어떤 기준으로 검토하며, 언제 승인이 필요한지. 기능의 개수보다 실제 업무가 이어지는 방식을 먼저 확인합니다.</p><p className="studio-example-note">옆 화면은 설계 방향을 설명하기 위한 예시입니다.<br/>고객 구축 사례나 운영 중인 제품 화면이 아닙니다.</p></div><WorkflowPreview/></section>
+  <section className="studio-feature-band"><div className="studio-wrap studio-section"><p className="studio-eyebrow">THREE DESIGN PRINCIPLES</p><h2>함께 일할 때,<br/>분명하게 만드는 세 가지.</h2><div className="studio-approach-list">{[
+   {n:"01",title:"예외도 기능의 일부로",text:"근무제, 사내 규정, 승인 조건이 다르면 같은 데이터도 처리 방식이 달라집니다. 정상 흐름과 예외 상황을 함께 정의합니다.",example:"설계 항목 예시",items:["근무 유형별 적용 조건","누락·정정 기록의 처리 흐름","담당자 확인이 필요한 경계 조건"]},
+   {n:"02",title:"판단할 수 있는 근거",text:"자동화된 결과를 담당자가 확인할 수 있어야 합니다. 입력 자료와 적용 기준, 수정 내역을 함께 조회하도록 설계합니다.",example:"검토 화면 예시",items:["계산에 사용한 입력값과 기준","수정 전후의 변경 내용","검토 담당자와 처리 상태"]},
+   {n:"03",title:"운영까지 이어지는 개발",text:"개발 완료 이후의 책임도 미리 정합니다. 계정, 데이터, 문서의 인계 범위와 유지보수 조건을 계약 단계에서 확인합니다.",example:"인계 항목 예시",items:["소스코드·계정·운영 문서","데이터 이전과 검수 조건","하자보수와 추가 개발의 구분"]},
+  ].map(p=><article className="studio-approach-row" key={p.n}><span className="studio-process-number">{p.n}</span><div><h3>{p.title}</h3><p>{p.text}</p></div><div className="studio-example-box"><span>{p.example}</span><ul>{p.items.map(i=><li key={i}>{i}</li>)}</ul></div></article>)}</div></div></section>
+  <Section title="협업의 기준도 미리 정합니다." description="담당 역할부터 검수와 지원 범위까지. 프로젝트 제안 단계에서 확인하고 계약에 반영할 항목입니다."><Agreement/></Section>
+  <Section title="노무닷컴을 운영하는 회사"><dl className="studio-company">{[["법인명",COMPANY.legalName],["대표",COMPANY.ceo],["사업자등록번호",COMPANY.bizNumber],["설립일",COMPANY.foundingDate],["주소",COMPANY.address.locality+" "+COMPANY.address.street],["문의",COMPANY.phone+" · "+COMPANY.email]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></Section>
+  <ContactCTA/>
+ </MarketingShell>
 }

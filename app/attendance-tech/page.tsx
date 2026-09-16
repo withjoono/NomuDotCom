@@ -103,7 +103,7 @@ const pipeline = [
 
 export default function AttendanceTechPage() {
   return (
-    <div className="min-h-screen bg-[#000000] text-white">
+    <div className="studio-editorial min-h-screen">
       <Navigation />
 
       <section className="relative overflow-hidden pt-36 pb-20">
@@ -150,7 +150,7 @@ export default function AttendanceTechPage() {
               href="/case-studies"
               className="inline-block border border-white/20 hover:border-white/50 text-white rounded-full px-8 py-4 text-lg transition-all duration-300"
             >
-              구축 사례 보기
+              개발 가능 영역 보기
             </Link>
           </div>
         </div>

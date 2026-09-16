@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-[#000000] text-white">
+    <div className="studio-editorial min-h-screen">
       <Navigation />
 
       {/* Hero Section with Background Elements */}

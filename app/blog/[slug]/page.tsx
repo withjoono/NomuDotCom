@@ -55,7 +55,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   }
 
   return (
-    <div className="min-h-screen bg-[#000000] text-white">
+    <div className="studio-editorial min-h-screen">
       <Navigation />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
@@ -108,7 +108,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
                   href="/case-studies"
                   className="inline-block border border-white/20 hover:border-white/50 text-white rounded-full px-6 py-3 transition-all duration-300 text-center"
                 >
-                  구축 사례 보기
+                  개발 가능 영역 보기
                 </Link>
               </div>
             </div>

@@ -101,7 +101,7 @@ const principles = [
 
 export default function CompliancePage() {
   return (
-    <div className="min-h-screen bg-[#000000] text-white">
+    <div className="studio-editorial min-h-screen">
       <Navigation />
 
       <section className="relative overflow-hidden pt-36 pb-20">
